@@ -59,6 +59,7 @@ Status: ✓ met, N/A not applicable (reason in the TB header), **gap** open (see
 | `OJLS.ByteStuffer` | Bit packing to bytes with 0xFF → 0x00 stuffing and end-of-image flush, byte-exact against the model | OpenJLS | [`byte_stuffer`](../Sources/byte_stuffer.vhd) | [`tb_byte_stuffer_osvvm`](../Verification/OSVVM/Modules/tb_byte_stuffer_osvvm.vhd) | 15000 | ✓ | ✓ | N/A | ✓ | ✓ | ✓ |
 | `OJLS.Framer` | JPEG-LS header, payload bytes and EOI marker framed into output beats, byte- and TLAST-exact | OpenJLS | [`jls_framer`](../Sources/jls_framer.vhd) | [`tb_jls_framer_osvvm`](../Verification/OSVVM/Modules/tb_jls_framer_osvvm.vhd) | 18000 | ✓ | ✓ | N/A | ✓ | ✓ | ✓ |
 | `OJLS.FramerBackpressure` | oReady stays high while the ring is below its nominal depth and the sizing rule holds at every OUT_WIDTH; no in-flight beat is lost when oReady falls | OpenJLS | [`jls_framer`](../Sources/jls_framer.vhd) | [`tb_jls_framer_osvvm`](../Verification/OSVVM/Modules/tb_jls_framer_osvvm.vhd) | 11 | ✓ | N/A | N/A | ✓ | N/A | ✓ |
+| `OJLS.FramerNoBubble` | With the sink ready and the next image queued, the header of that image follows the previous EOI beat with no idle cycle | OpenJLS | [`jls_framer`](../Sources/jls_framer.vhd) | [`tb_jls_framer_osvvm`](../Verification/OSVVM/Modules/tb_jls_framer_osvvm.vhd) | 10 | ✓ | N/A | N/A | ✓ | N/A | ✓ |
 
 ## Open gaps
 None.

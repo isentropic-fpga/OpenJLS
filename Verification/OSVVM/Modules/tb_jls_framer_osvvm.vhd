@@ -95,6 +95,8 @@ architecture sim of tb_jls_framer_osvvm is
   signal sSinkMode         : natural range 0 to 2 := 0;
   signal sExpectReady      : boolean := false;
   signal sPeak             : natural := 0;
+  -- Images in a phase where the sink is ready and each next image is queued; 0 = off
+  signal sNoBubbleImages   : natural;
 
   -- T.87 frame header, independent of the RTL ROM
   function header_byte (
@@ -433,7 +435,7 @@ begin
 
     end procedure fill_exact;
 
-    -- Three footers queued behind a stalled sink
+    -- Three footers queued behind a stalled sink, then drained into a ready sink
     procedure queue_images (
       n  : natural;
       be : natural
@@ -457,8 +459,13 @@ begin
 
       end loop;
 
-      set_sink(0);
+      sNoBubbleImages <= n;
+      set_sink(2);
       image_done(n);
+      -- The monitor counts an image one edge before bubble_monitor sees its last beat taken
+      wait until rising_edge(clk);
+      sNoBubbleImages <= 0;
+      set_sink(0);
 
     end procedure queue_images;
 
@@ -848,6 +855,29 @@ begin
       end if;
     end if;
   end process;
+
+  -- The header of a queued image follows the previous EOI beat with no idle cycle
+  bubble_monitor : process (clk) is
+    variable req       : AlertLogIDType;
+    variable lastTaken : boolean;
+    variable taken     : natural;
+  begin
+    if (rising_edge(clk)) then
+      if (sNoBubbleImages = 0) then
+        lastTaken := false;
+        taken     := 0;
+      else
+        if (lastTaken and taken < sNoBubbleImages) then
+          req := GetReqID("OJLS.FramerNoBubble", 10);
+          AffirmIf(req, oValid = '1', "next image's header beat on the cycle after the EOI beat");
+        end if;
+        lastTaken := oValid = '1' and iReady = '1' and oLast = '1';
+        if (lastTaken) then
+          taken := taken + 1;
+        end if;
+      end if;
+    end if;
+  end process bubble_monitor;
 
   watchdog : process is
   begin
