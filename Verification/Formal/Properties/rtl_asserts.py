@@ -79,7 +79,9 @@ CHECKS = {
     # Images in flight as the top counts them (p_images_in_flight). Assume: the top's cap (openjls_top check, assert
     # 1653). Assert fr_last: the framer ends only started images. Each side uses only the other's past cycles.
     "jls_framer": dict(src="jls_framer", label="u_framer", clock="iClk", reset="iRst",
-                       decl="  signal fFlight, fOpen : natural range 0 to CO_MAX_IMAGES_IN_FLIGHT + 1;\n  signal fLast, fEoi, pEoi : std_logic;",
+                       decl="  signal fFlight, fOpen : natural range 0 to CO_MAX_IMAGES_IN_FLIGHT + 1;\n  signal fLast, fEoi, pEoi : std_logic;\n"
+                            "  signal pHeld, pLast : std_logic;\n  signal pWord : std_logic_vector(oWord_i'range);\n"
+                            "  signal pBe : unsigned(oByteEnable_i'range);",
                        body="  fLast <= oValid_i and iReady_i and oLast_i;\n  fEoi <= iEoi_i and iValid_i and oReady_i;\n"
                             "  pEoi <= fEoi when rising_edge(clk);\n"
                             "  p_flight : process (clk) is\n    variable v : natural range 0 to CO_MAX_IMAGES_IN_FLIGHT + 1;\n"
@@ -89,7 +91,10 @@ CHECKS = {
                             "      if iRst_i = '1' then v := 0; end if;\n      fFlight <= v;\n"
                             "      v := fOpen;\n      if iStart_i = '1' then v := v + 1; end if;\n"
                             "      if fEoi = '1' then v := v - 1; end if;\n"
-                            "      if iRst_i = '1' then v := 0; end if;\n      fOpen <= v;\n    end if;\n  end process;",
+                            "      if iRst_i = '1' then v := 0; end if;\n      fOpen <= v;\n    end if;\n  end process;\n"
+                            "  p_held : process (clk) is\n  begin\n    if rising_edge(clk) then\n"
+                            "      pHeld <= oValid_i and not iReady_i and not iRst_i;\n"
+                            "      pWord <= oWord_i; pBe <= oByteEnable_i; pLast <= oLast_i;\n    end if;\n  end process;",
                        # byte_stuffer guarantees (byte_stuffer check): EOI on a beat, no accepted EOI beats on
                        # consecutive cycles (bs_eoi_gap). The framer takes a beat only on oReady, so no ready assume
                        assume=["iStart_i = '1' -> (fFlight < CO_MAX_IMAGES_IN_FLIGHT or fLast = '1')",
@@ -97,7 +102,9 @@ CHECKS = {
                                "(sInit = '0' and iRst_i = '0') -> not (fEoi = '1' and pEoi = '1')",
                                # Open top obligation: payload beats come only between an image's start and its EOI
                                "iValid_i = '1' -> fOpen > 0"],
-                       check=["(iRst_i = '0' and fLast = '1') -> fFlight > 0"]),
+                       # fr_1: a beat not taken holds its data (AXI4-Stream)
+                       check=["(iRst_i = '0' and fLast = '1') -> fFlight > 0",
+                              "pHeld = '1' -> (oValid_i = '1' and oWord_i = pWord and oByteEnable_i = pBe and oLast_i = pLast)"]),
 }
 # The framer buffer depends on OUT_WIDTH: also the smallest and two wide outputs
 for w in (48, 256, 1024):

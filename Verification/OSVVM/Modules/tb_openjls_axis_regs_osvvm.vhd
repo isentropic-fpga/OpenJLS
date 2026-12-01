@@ -347,7 +347,7 @@ begin
 
     wait for 0 ns;
     wait for 0 ns;
-    reqReg   := GetReqID("OJLS.AxiLiteRegMap", 37);
+    reqReg   := GetReqID("OJLS.AxiLiteRegMap", 38);
     reqApply := GetReqID("OJLS.AxiApplyReconfig", H3_EXPECTED'length);
     reqAbort := GetReqID("OJLS.AxiAbortReencode", H3_EXPECTED'length);
 
@@ -548,12 +548,16 @@ begin
     AffirmIfEqual(reqReg, rdata(0), '1', "STATUS BUSY high in the APPLY cycle");
     WaitForClock(ManagerRec, 4);
 
-    -- Write and read issued in reset wait for its end, then complete
+    -- Write and reads issued in reset wait for its end, then complete. STATUS is taken in the
+    -- first cycle out of reset: BUSY must be clear there
     sTbRst <= '1';
     WriteAsync(ManagerRec, A_WIDTH, x"00000005");
+    ReadAddressAsync(ManagerRec, A_STATUS);
     ReadAddressAsync(ManagerRec, A_HEIGHT);
     WaitForClock(ManagerRec, 12);
     sTbRst <= '0';
+    ReadData(ManagerRec, rdata);
+    AffirmIfEqual(reqReg, rdata(0), '0', "read issued in reset: STATUS BUSY clear after reset");
     ReadData(ManagerRec, rdata);
     AffirmIfEqual(reqReg, rdata(15 downto 0), MAX_H_SLV, "read issued in reset: HEIGHT reset default");
     Read(ManagerRec, A_WIDTH, rdata);

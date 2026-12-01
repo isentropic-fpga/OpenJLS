@@ -8,7 +8,7 @@
 --
 -- Write WIDTH/HEIGHT, then CTRL.APPLY: a one-cycle core reset samples them; AXI-Lite stays on
 -- aresetn. Unchanged dimensions need no APPLY. During the pulse BUSY = 1, TREADY is low and
--- register writes are dropped (OKAY). WIDTH/HEIGHT clamp on write, so readback is the value in use.
+-- a register write waits for the pulse to end. WIDTH/HEIGHT clamp on write, so readback is the value in use.
 --
 --   0x00  ID       RO  "OJLS" (0x4F4A4C53)
 --   0x04  VERSION  RO  0x00MMmmpp
@@ -156,7 +156,7 @@ begin
 
   s_axi_ctrl_awready <= sWrReady;
   s_axi_ctrl_wready  <= sWrReady;
-  s_axi_ctrl_bresp   <= "00"; -- OKAY; RO/unmapped writes are dropped
+  s_axi_ctrl_bresp   <= "00"; -- OKAY; RO/unmapped writes have no effect
   s_axi_ctrl_bvalid  <= sBValid;
 
   p_axi_write : process (aclk) is

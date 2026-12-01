@@ -75,6 +75,7 @@ architecture sim of tb_byte_stuffer_osvvm is
   shared variable covStuff : CoverageIDType;
   shared variable covRst   : CoverageIDType;
   shared variable covMerge : CoverageIDType;
+  shared variable covHold  : CoverageIDType;
 
   -- Stuff events per image. FF x prev-FF can't be crossed: the byte after a
   -- stuff has a '0' MSB.
@@ -296,6 +297,11 @@ begin
         AffirmIfEqual(GetAlertLogID("Protocol"), oFlushDone, hFd, "oFlushDone held until accepted");
       end if;
       held   := rst = '0' and oWordValid = '1' and iReady = '0';
+      if (held and oFlushDone = '1') then
+        ICover(covHold, 2);
+      elsif (held) then
+        ICover(covHold, 1);
+      end if;
       hWord  := oWord;
       hBytes := oValidBytes;
       hFd    := oFlushDone;
@@ -725,6 +731,10 @@ begin
     covMerge := NewID("G4.Stream nextImageWaiting");
     AddBins(covMerge, "8 residue bits, next image in skid", GenBin(1));
 
+    covHold := NewID("G4.Stream beatHeld");
+    AddBins(covHold, "data beat held", GenBin(1));
+    AddBins(covHold, "final beat held", GenBin(2));
+
     apply_reset(clk, rst, 6, '1');
     ones := (others => '1');
 
@@ -840,6 +850,7 @@ begin
     AffirmIf(GetAlertLogID("CoverageClosure"), IsCovered(covStuff), "stuff-event coverage closed");
     affirm_covered(covRst, "reset phase coverage closed");
     affirm_covered(covMerge, "next-image-waiting coverage closed");
+    affirm_covered(covHold, "beat-held coverage closed");
 
     end_of_test("tb_byte_stuffer_osvvm");
     wait;

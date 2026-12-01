@@ -436,14 +436,18 @@ is: write WIDTH/HEIGHT, set CTRL.APPLY. APPLY pulses the core reset for one cloc
 while the registers are held stable; the AXI-Lite endpoint itself stays on
 \texttt{aresetn} only, so the bus never disappears mid-reconfigure. While the
 pulse is active STATUS.BUSY reads 1 and the pixel stream's TREADY is held low, so
-a stream started too early stalls instead of losing pixels --- WIDTH/HEIGHT/CTRL
-writes while BUSY are dropped. \textbf{APPLY aborts any image in flight --- only
-apply between images.} Back-to-back images of unchanged dimensions need no APPLY.
+a stream started too early stalls instead of losing pixels. A register write
+issued during the pulse is accepted after it. \textbf{APPLY aborts any image in
+flight --- only apply between images.} Back-to-back images of unchanged
+dimensions need no APPLY.
 
 WIDTH/HEIGHT writes are merged per WSTRB and clamped to the core's rule
 (out-of-range values become the MAX generic), so a readback always returns the
-value the core will actually use. Writes to RO or unmapped offsets are
-acknowledged (OKAY) and dropped; unmapped reads return zero.
+value the core will actually use. Writes to RO or unmapped offsets complete
+without error and have no effect; unmapped reads return zero. No request is
+accepted while \texttt{aresetn} is low. Reset clears a pending response, so
+assert \texttt{aresetn} with the AXI-Lite master's reset or with no transaction
+outstanding.
 
 \medskip
 \noindent For driver code there is a C header in the repository,

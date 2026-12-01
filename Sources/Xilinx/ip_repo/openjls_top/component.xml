@@ -742,8 +742,8 @@
       <xilinx:definitionSource>package_project</xilinx:definitionSource>
       <xilinx:vendorDisplayName>Isentropic</xilinx:vendorDisplayName>
       <xilinx:vendorURL>https://github.com/isentropic-fpga/OpenJLS</xilinx:vendorURL>
-      <xilinx:coreRevision>26112418</xilinx:coreRevision>
-      <xilinx:coreCreationDateTime>2026-11-24T21:07:48Z</xilinx:coreCreationDateTime>
+      <xilinx:coreRevision>26112516</xilinx:coreRevision>
+      <xilinx:coreCreationDateTime>2026-11-25T19:00:36Z</xilinx:coreCreationDateTime>
     </xilinx:coreExtensions>
     <xilinx:packagingInfo>
       <xilinx:xilinxVersion>2025.2</xilinx:xilinxVersion>
