@@ -29,12 +29,29 @@ if {[info exists ::env(FMAX_SIZES)]} { set SIZES $::env(FMAX_SIZES) }
 # Every size runs at every bit depth
 set BITNESS_LIST {12}
 if {[info exists ::env(FMAX_BITNESS)]} { set BITNESS_LIST $::env(FMAX_BITNESS) }
+# Endpoint export window: worst path to each endpoint with slack below this
+set ENDPOINT_SLACK_NS 0.5
+if {[info exists ::env(FMAX_ENDPOINT_SLACK_NS)]} { set ENDPOINT_SLACK_NS $::env(FMAX_ENDPOINT_SLACK_NS) }
 set PERF_STRATEGIES {Performance_ExplorePostRoutePhysOpt Performance_NetDelay_high Congestion_SpreadLogic_high}
 
 # Helpers ---
 proc grab {pattern text default} {
   if {[regexp $pattern $text -> m]} { return $m }
   return $default
+}
+
+# Worst path per endpoint, for hot-path bucketing by structure
+proc export_endpoints {file maxSlack} {
+  set paths [get_timing_paths -delay_type max -max_paths 200000 -nworst 1 -slack_lesser_than $maxSlack]
+  set ch [open $file w]
+  puts $ch "slack_ns\tlevels\tlogic_ns\tnet_ns\tstart\tend"
+  foreach p $paths {
+    puts $ch [join [list [get_property SLACK $p] [get_property LOGIC_LEVELS $p] \
+      [get_property DATAPATH_LOGIC_DELAY $p] [get_property DATAPATH_NET_DELAY $p] \
+      [get_property STARTPOINT_PIN $p] [get_property ENDPOINT_PIN $p]] "\t"]
+  }
+  close $ch
+  return [llength $paths]
 }
 
 # Private characterization project ---
@@ -149,6 +166,13 @@ set rc [catch {
 
     set tag "${size}_${bits}b_${strat}"
     report_timing -max_paths 20 -file "$OUTDIR/rpt_${tag}_paths.log"
+    file mkdir "$OUTDIR/dcp"
+    write_checkpoint -force "$OUTDIR/dcp/${tag}.dcp"
+    if {[catch {export_endpoints "$OUTDIR/endpoints_${tag}.tsv" $ENDPOINT_SLACK_NS} n]} {
+      puts "WARN: endpoint export failed for $tag: $n"
+    } else {
+      puts "INFO: $n endpoints below $ENDPOINT_SLACK_NS ns slack exported for $tag"
+    }
     report_timing_summary -file "$OUTDIR/rpt_${tag}_timing.log" -quiet
     set u [report_utilization -return_string]
     report_utilization -file "$OUTDIR/rpt_${tag}_util.log" -quiet
