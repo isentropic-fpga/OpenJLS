@@ -106,8 +106,8 @@ CHECKS = {
                        check=["(iRst_i = '0' and fLast = '1') -> fFlight > 0",
                               "pHeld = '1' -> (oValid_i = '1' and oWord_i = pWord and oByteEnable_i = pBe and oLast_i = pLast)"]),
 }
-# The framer buffer depends on OUT_WIDTH: also the smallest and two wide outputs
-for w in (48, 256, 1024):
+# The framer buffer depends on OUT_WIDTH: also the smallest, a full ring (176) and two wide outputs
+for w in (48, 176, 256, 1024):
     CHECKS[f"jls_framer OUT_WIDTH {w}"] = dict(CHECKS["jls_framer"], gens=f"-gOUT_WIDTH={w}")
 # Top: its own asserts, plus the module contracts above as properties of the real top
 RD = "sReg1V = '1' and sCE1 = '1' and (sS2TokenMode = token_regular or sS2TokenMode = token_run_interruption)"
