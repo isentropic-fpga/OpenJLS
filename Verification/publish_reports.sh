@@ -7,12 +7,13 @@
 #
 
 # Assemble Docs/Reports/ (GitHub Pages): the OSVVM and coverage HTML plus the
-# golden, post-synth, formal and mutation suites from their report_status.env.
+# golden, post-synth, equivalence, formal and mutation suites from their report_status.env.
 #
 # Typical flow:
 #   ( cd OSVVM          && ./build_run.sh )       # OSVVM regression + coverage
 #   ( cd "Golden model" && ./build_run.sh )       # golden cross-check
 #   ( cd "Post synth"   && ./build_run_osvvm.sh ) # gate-level (needs Vivado)
+#   ( cd Equivalence    && ./build_run.sh )       # RTL vs synthesis netlist (needs Vivado)
 #   ( cd Formal         && ./build_run.sh )       # formal proofs
 #   ( cd Mutation       && ./build_run.sh )       # RTL mutants against all of the above
 #   ./publish_reports.sh                          # -> Docs/Reports/
@@ -34,6 +35,7 @@ PS_OSVVM_ENV="$ROOT/Verification/Post synth/Output/report_status_osvvm.env"
 PS_OSVVM_LOG="$ROOT/Verification/Post synth/Output/postsynth_osvvm.log"
 PS_GOLDEN_ENV="$ROOT/Verification/Post synth/Output/report_status_golden.env"
 PS_GOLDEN_TSV="$ROOT/Verification/Post synth/Output/ps_golden_image_results.tsv"
+EQUIV_ENV="$ROOT/Verification/Equivalence/Output/report_status.env"
 FORMAL_ENV="$ROOT/Verification/Formal/Results/report_status.env"
 FORMAL_TSV="$ROOT/Verification/Formal/Results/formal_results.tsv"
 MUTATION_ENV="$ROOT/Verification/Mutation/Results/report_status.env"
@@ -253,6 +255,9 @@ env_row "$PS_OSVVM_ENV"  "Post-synth OSVVM" \
 env_row "$PS_GOLDEN_ENV" "Post-synth Golden Model" \
   "8-bit corpus images up to 0.05&nbsp;MP encoded on the gate-level netlist and compared with CharLS; the cap keeps gate-level simulation time bounded." \
   "$ps_golden_link"
+env_row "$EQUIV_ENV"     "Netlist equivalence" \
+  "Proof over every input sequence (YosysHQ EQY) that the Vivado synthesis netlist computes the same outputs as the RTL, cycle by cycle. The RAM contents and the implementation steps after synthesis are not covered. Each run also injects faults into the netlist that the proof must catch." \
+  "https://github.com/isentropic-fpga/OpenJLS/blob/main/Verification/Equivalence/README.md"
 env_row "$MUTATION_ENV"  "Mutation" \
   "Each operator and literal of the RTL changed one at a time; the OSVVM, golden and formal suites must catch every change, unless analysis shows the change cannot alter any output (equivalent.tsv)." \
   "$mutation_link"

@@ -8,6 +8,7 @@ One folder per method. Each suite writes its own results and a `report_status.en
 | `Golden model/` | RTL simulation of the image corpus | Output is byte-exact against CharLS, per image and on streams with no reset |
 | `T87 conformance/` | RTL simulation of the official T.87 test images | Output is byte-exact against the official coded streams |
 | `Post synth/` | Gate-level simulation of the Vivado netlist | Synthesis keeps the behaviour of the RTL |
+| `Equivalence/` | Proof that the Vivado synthesis netlist equals the RTL (EQY) | Synthesis keeps the behaviour of the RTL for all inputs, RAM contents excepted |
 | `Formal/` | Property proofs over all input sequences | Control invariants, contracts, T.87 equivalence and stream order hold for all inputs |
 | `Mutation/` | Each RTL operator and literal changed one at a time | The suites above catch every change that can alter an output |
 

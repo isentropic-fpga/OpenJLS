@@ -5,7 +5,8 @@
 Steps: synthesize, prepare the RTL model, map Vivado register names, run EQY, check output coverage and the
 netlist RAM clocks, run fault-injection checks (a LUT inverted must make EQY fail). Writes Output/.
 Amend rules (amends.eqy) only add RTL context to a part. If parts fail, rules for their inputs are added and
-EQY runs once more; Output/amends.eqy then holds the new rule set.
+EQY runs once more; Output/amends.eqy then holds the new rule set and the status is PARTIAL until it is reviewed
+into amends.eqy.
 
 Env: LEC_WORK (work dir, default build/equivalence_<time>), LEC_JOBS (default 16), LEC_NETLIST (reuse a netlist).
 """
@@ -209,12 +210,13 @@ def main():
         shutil.rmtree(W / f"fault_{mod}")
 
     passed = ok and not uncovered and nram == 4 and not badclk and all(f[2] for f in faults)
+    status = "FAIL" if not passed else "PARTIAL" if changed else "PASS"
     src_hash = sp.run(f"cat {R}/Sources/*.vhd | sha256sum | cut -c1-12", shell=True, capture_output=True,
                       text=True).stdout.strip()
     cfg = ", ".join(f"{k} {v}" for k, v in GENERICS.items())
     (OUT / "report_status.env").write_text(
         f'NAME="Netlist equivalence"\nNOTE="RTL vs Vivado synthesis netlist, EQY"\n'
-        f'STATUS={"PASS" if passed else "FAIL"}\nPCT="{100 * (nparts - len(failed)) // max(nparts, 1)}%"\n'
+        f'STATUS={status}\nPCT="{100 * (nparts - len(failed)) // max(nparts, 1)}%"\n'
         f'SUMMARY="{nparts - len(failed)} of {nparts} parts"\n'
         f'DETAIL="{cfg}; OLO RAMs cut out. {nports} outputs covered. '
         f'{sum(f[2] for f in faults)} of {len(faults)} fault-injection checks fail as required."\n'
@@ -225,8 +227,8 @@ def main():
         log("uncovered output bits: " + " ".join(uncovered[:20]))
     if changed:
         log(f"amend rules changed: review and copy {OUT / 'amends.eqy'} to {HERE / 'amends.eqy'}")
-    log(f"{'PASS' if passed else 'FAIL'}, status in {OUT / 'report_status.env'}")
-    sys.exit(0 if passed else 1)
+    log(f"{status}, status in {OUT / 'report_status.env'}")
+    sys.exit(0 if status == "PASS" else 1)
 
 
 if __name__ == "__main__":
