@@ -1,0 +1,17 @@
+# Copyright (C) 2026 Vitor Mendes Camilo
+# SPDX-License-Identifier: GPL-3.0-only
+# RTL side: GHDL elaboration of the prepared sources, OLO RAMs cut out as black boxes
+plugin -i ghdl
+ghdl --std=08 -frelaxed --workdir=@WORK@/ghdl_lib @GHDL_GENERICS@ openjls_top
+hierarchy -top openjls_top
+blackbox olo_base_ram_sdp_*
+proc
+flatten
+expose -evert openjls_top/t:olo_base_ram_sdp_*
+delete =olo_base_ram_sdp_*
+# 6-bit FIFO RAM: zero-width byte enable, which Vivado drops
+delete openjls_top/w:u_byte_stuffer.byte_valid_fifo_inst.i_ram.wr_be
+hierarchy -top openjls_top
+memory -nomap
+memory_map
+opt_clean

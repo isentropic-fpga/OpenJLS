@@ -1,0 +1,33 @@
+# Copyright (C) 2026 Vitor Mendes Camilo
+# SPDX-License-Identifier: GPL-3.0-only
+# openjls_top RTL (GHDL) vs Vivado synthesis netlist. OLO RAMs are cut: their ports are top-level ports on both sides.
+
+[options]
+splitnets on
+
+[gold]
+script @WORK@/gold.ys
+
+[gate]
+script @WORK@/@GATE@
+script @WORK@/gate_rename.ys
+
+# No start values: EQY gives gate FFs any start value and gold FFs x, which matches anything
+# (VHDL 'U'). Gold x constants become 0: this narrows gold, so it cannot turn a mismatch into a pass.
+[script]
+# The cut RAM clock ports are aliases of iClk; as extra names they confuse matching.
+# run_lec.py checks the netlist RAM clocks separately.
+delete -output openjls_top/w:*.clk openjls_top/w:*.rd_clk
+rename -hide openjls_top/w:*.clk openjls_top/w:*.rd_clk
+opt_clean
+setundef -zero -undriven
+setundef -zero
+opt -keepdc -fast
+clean
+
+# No 'use sat' strategy: its sat call sets register start values undefined and formal values defined; with
+# netlist registers (anyinit) these contradict, so it can prove a part vacuously. PDR only.
+[strategy pdr]
+use sby
+engine abc pdr
+timeout 900

@@ -1,0 +1,14 @@
+# Copyright (C) 2026 Vitor Mendes Camilo
+# SPDX-License-Identifier: GPL-3.0-only
+# Netlist side: Vivado funcsim netlist on the Yosys Xilinx cell models, OLO RAMs cut out as black boxes
+logger -nowarn limited.support.for.tri-state.*/cells_sim.v
+read_verilog -nowb -noblackbox +/xilinx/cells_sim.v
+read_verilog @NETLIST@
+hierarchy -top openjls_top
+blackbox olo_base_ram_sdp*
+proc
+flatten
+expose -evert openjls_top/t:olo_base_ram_sdp*
+delete =olo_base_ram_sdp*
+hierarchy -top openjls_top
+opt_clean
