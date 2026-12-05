@@ -31,33 +31,33 @@ Models:
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 0, Max: 0}
-        Count: 753
+        Count: 736
         AtLeast: 1
-        PercentCov: 75300.0000
+        PercentCov: 73600.0000
       - Name: "runHit=0 / eol=1"
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 1, Max: 1}
-        Count: 736
+        Count: 776
         AtLeast: 1
-        PercentCov: 73600.0000
+        PercentCov: 77600.0000
       - Name: "runHit=1 / eol=0"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 790
+        Count: 735
         AtLeast: 1
-        PercentCov: 79000.0000
+        PercentCov: 73500.0000
       - Name: "runHit=1 / eol=1"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
-        Count: 728
+        Count: 760
         AtLeast: 1
-        PercentCov: 72800.0000
+        PercentCov: 76000.0000
 
   - Name: "G2.MinMax node x value"
     TestCases: 
@@ -87,9 +87,9 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 10
+        Count: 14
         AtLeast: 1
-        PercentCov: 1000.0000
+        PercentCov: 1400.0000
       - Name: "Ra=255"
         Type: "COUNT"
         Range: 
@@ -103,17 +103,17 @@ Models:
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 0, Max: 0}
-        Count: 11
+        Count: 16
         AtLeast: 1
-        PercentCov: 1100.0000
+        PercentCov: 1600.0000
       - Name: "Ix=255"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 255, Max: 255}
-        Count: 13
+        Count: 15
         AtLeast: 1
-        PercentCov: 1300.0000
+        PercentCov: 1500.0000
       - Name: "RUNcnt=0"
         Type: "COUNT"
         Range: 
@@ -159,9 +159,9 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 128, Max: 255}
-        Count: 1516
+        Count: 1507
         AtLeast: 1
-        PercentCov: 151600.0000
+        PercentCov: 150700.0000
       - Name: "Ix MSB=128..255"
         Type: "COUNT"
         Range: 
@@ -175,7 +175,7 @@ Models:
         Range: 
           - {Min: 3, Max: 3}
           - {Min: 32768, Max: 65535}
-        Count: 1463
+        Count: 1467
         AtLeast: 1
-        PercentCov: 146300.0000
+        PercentCov: 146700.0000
 

@@ -29,16 +29,16 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
-        Count: 197
+        Count: 215
         AtLeast: 1
-        PercentCov: 19700.0000
+        PercentCov: 21500.0000
       - Name: "end of line"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
-        Count: 221
+        Count: 203
         AtLeast: 1
-        PercentCov: 22100.0000
+        PercentCov: 20300.0000
 
   - Name: "G4.Run immediateBreak"
     TestCases: 
@@ -66,16 +66,16 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
-        Count: 387
+        Count: 393
         AtLeast: 1
-        PercentCov: 38700.0000
+        PercentCov: 39300.0000
       - Name: "immediate break"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
-        Count: 31
+        Count: 25
         AtLeast: 1
-        PercentCov: 3100.0000
+        PercentCov: 2500.0000
 
   - Name: "G4.Run eoiReset"
     TestCases: 
@@ -103,16 +103,16 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
-        Count: 370
+        Count: 378
         AtLeast: 1
-        PercentCov: 37000.0000
+        PercentCov: 37800.0000
       - Name: "end of image"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
-        Count: 48
+        Count: 40
         AtLeast: 1
-        PercentCov: 4800.0000
+        PercentCov: 4000.0000
 
   - Name: "G4.Run G2.MinMax startIdx"
     TestCases: 
@@ -140,30 +140,30 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
-        Count: 55
+        Count: 48
         AtLeast: 1
-        PercentCov: 5500.0000
+        PercentCov: 4800.0000
       - Name: "startIdxLo"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 3}
-        Count: 21
+        Count: 13
         AtLeast: 1
-        PercentCov: 2100.0000
+        PercentCov: 1300.0000
       - Name: "startIdxMid"
         Type: "COUNT"
         Range: 
           - {Min: 4, Max: 10}
-        Count: 68
+        Count: 53
         AtLeast: 1
-        PercentCov: 6800.0000
+        PercentCov: 5300.0000
       - Name: "startIdxHi"
         Type: "COUNT"
         Range: 
           - {Min: 11, Max: 30}
-        Count: 271
+        Count: 301
         AtLeast: 1
-        PercentCov: 27100.0000
+        PercentCov: 30100.0000
       - Name: "startIdx31"
         Type: "COUNT"
         Range: 
@@ -235,9 +235,9 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
-        Count: 31
+        Count: 25
         AtLeast: 1
-        PercentCov: 3100.0000
+        PercentCov: 2500.0000
       - Name: "RUNcnt=2^RC_W-1 (MSB set)"
         Type: "COUNT"
         Range: 

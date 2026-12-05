@@ -79,15 +79,15 @@ Models:
       - Name: "partialBeat"
         Type: "COUNT"
         Range: 
-          - {Min: 1, Max: 6}
-        Count: 175
+          - {Min: 1, Max: 21}
+        Count: 220
         AtLeast: 1
-        PercentCov: 17500.0000
+        PercentCov: 22000.0000
       - Name: "fullBeat"
         Type: "COUNT"
         Range: 
-          - {Min: 7, Max: 7}
-        Count: 2803
+          - {Min: 22, Max: 22}
+        Count: 862
         AtLeast: 1
-        PercentCov: 280300.0000
+        PercentCov: 86200.0000
 

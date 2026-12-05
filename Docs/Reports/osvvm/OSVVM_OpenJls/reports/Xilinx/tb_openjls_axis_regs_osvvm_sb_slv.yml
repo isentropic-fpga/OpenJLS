@@ -3,58 +3,58 @@ TestCase: "tb_openjls_axis_regs_osvvm"
 Scoreboards: 
   - Name:         "WriteResp SB"
     ParentName:   "u_manager"
-    ItemCount:    33
+    ItemCount:    34
     ErrorCount:   0
-    ItemsChecked: 33
-    ItemsPopped:  33
+    ItemsChecked: 34
+    ItemsPopped:  34
     ItemsDropped: 0
     FifoCount:    0
   - Name:         "ReadResp SB"
     ParentName:   "u_manager"
-    ItemCount:    23
+    ItemCount:    26
     ErrorCount:   0
-    ItemsChecked: 23
-    ItemsPopped:  23
+    ItemsChecked: 26
+    ItemsPopped:  26
     ItemsDropped: 0
     FifoCount:    0
   - Name:         "WriteAddrFifo"
     ParentName:   "u_manager"
-    ItemCount:    33
+    ItemCount:    34
     ErrorCount:   0
     ItemsChecked: 0
-    ItemsPopped:  33
+    ItemsPopped:  34
     ItemsDropped: 0
     FifoCount:    0
   - Name:         "WriteDataFifo"
     ParentName:   "u_manager"
-    ItemCount:    33
+    ItemCount:    34
     ErrorCount:   0
     ItemsChecked: 0
-    ItemsPopped:  33
+    ItemsPopped:  34
     ItemsDropped: 0
     FifoCount:    0
   - Name:         "ReadAddrFifo"
     ParentName:   "u_manager"
-    ItemCount:    23
+    ItemCount:    26
     ErrorCount:   0
     ItemsChecked: 0
-    ItemsPopped:  23
+    ItemsPopped:  26
     ItemsDropped: 0
     FifoCount:    0
   - Name:         "ReadByteAddrFifo"
     ParentName:   "u_manager"
-    ItemCount:    23
+    ItemCount:    26
     ErrorCount:   0
     ItemsChecked: 0
-    ItemsPopped:  23
+    ItemsPopped:  26
     ItemsDropped: 0
     FifoCount:    0
   - Name:         "ReadDataFifo"
     ParentName:   "u_manager"
-    ItemCount:    23
+    ItemCount:    26
     ErrorCount:   0
     ItemsChecked: 0
-    ItemsPopped:  23
+    ItemsPopped:  26
     ItemsDropped: 0
     FifoCount:    0
   - Name:         "TransmitFifo"

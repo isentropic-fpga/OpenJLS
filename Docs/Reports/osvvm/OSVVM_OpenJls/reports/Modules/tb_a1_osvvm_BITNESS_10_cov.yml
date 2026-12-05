@@ -33,72 +33,72 @@ Models:
           - {Min: 0, Max: 0}
           - {Min: 0, Max: 0}
           - {Min: 0, Max: 0}
-        Count: 182
+        Count: 207
         AtLeast: 1
-        PercentCov: 18200.0000
+        PercentCov: 20700.0000
       - Name: "sgnD1=0 / sgnD2=0 / sgnD3=1"
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 0, Max: 0}
           - {Min: 1, Max: 1}
-        Count: 502
+        Count: 479
         AtLeast: 1
-        PercentCov: 50200.0000
+        PercentCov: 47900.0000
       - Name: "sgnD1=0 / sgnD2=1 / sgnD3=0"
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 816
+        Count: 876
         AtLeast: 1
-        PercentCov: 81600.0000
+        PercentCov: 87600.0000
       - Name: "sgnD1=0 / sgnD2=1 / sgnD3=1"
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
-        Count: 479
+        Count: 500
         AtLeast: 1
-        PercentCov: 47900.0000
+        PercentCov: 50000.0000
       - Name: "sgnD1=1 / sgnD2=0 / sgnD3=0"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
           - {Min: 0, Max: 0}
-        Count: 540
+        Count: 516
         AtLeast: 1
-        PercentCov: 54000.0000
+        PercentCov: 51600.0000
       - Name: "sgnD1=1 / sgnD2=0 / sgnD3=1"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
           - {Min: 1, Max: 1}
-        Count: 821
+        Count: 784
         AtLeast: 1
-        PercentCov: 82100.0000
+        PercentCov: 78400.0000
       - Name: "sgnD1=1 / sgnD2=1 / sgnD3=0"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 542
+        Count: 518
         AtLeast: 1
-        PercentCov: 54200.0000
+        PercentCov: 51800.0000
       - Name: "sgnD1=1 / sgnD2=1 / sgnD3=1"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
-        Count: 166
+        Count: 168
         AtLeast: 1
-        PercentCov: 16600.0000
+        PercentCov: 16800.0000
 
   - Name: "G2.MinMax node x value"
     TestCases: 
@@ -200,31 +200,31 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 512, Max: 1023}
-        Count: 1974
+        Count: 1962
         AtLeast: 1
-        PercentCov: 197400.0000
+        PercentCov: 196200.0000
       - Name: "Rb MSB=512..1023"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 512, Max: 1023}
-        Count: 2038
+        Count: 1971
         AtLeast: 1
-        PercentCov: 203800.0000
+        PercentCov: 197100.0000
       - Name: "Rc MSB=512..1023"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
           - {Min: 512, Max: 1023}
-        Count: 1961
+        Count: 2023
         AtLeast: 1
-        PercentCov: 196100.0000
+        PercentCov: 202300.0000
       - Name: "Rd MSB=512..1023"
         Type: "COUNT"
         Range: 
           - {Min: 4, Max: 4}
           - {Min: 512, Max: 1023}
-        Count: 1939
+        Count: 2026
         AtLeast: 1
-        PercentCov: 193900.0000
+        PercentCov: 202600.0000
 

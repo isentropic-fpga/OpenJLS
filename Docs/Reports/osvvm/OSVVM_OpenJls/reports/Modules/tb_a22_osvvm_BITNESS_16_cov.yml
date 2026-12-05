@@ -31,33 +31,33 @@ Models:
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 0, Max: 0}
-        Count: 133136
+        Count: 133072
         AtLeast: 1
-        PercentCov: 13313600.0000
+        PercentCov: 13307200.0000
       - Name: "ri=0 / map=1"
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 1, Max: 1}
-        Count: 132861
+        Count: 132891
         AtLeast: 1
-        PercentCov: 13286100.0000
+        PercentCov: 13289100.0000
       - Name: "ri=1 / map=0"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 132837
+        Count: 132863
         AtLeast: 1
-        PercentCov: 13283700.0000
+        PercentCov: 13286300.0000
       - Name: "ri=1 / map=1"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
-        Count: 132864
+        Count: 132858
         AtLeast: 1
-        PercentCov: 13286400.0000
+        PercentCov: 13285800.0000
 
   - Name: "G4.Run emZero"
     TestCases: 
@@ -85,16 +85,16 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
-        Count: 531130
+        Count: 531094
         AtLeast: 1
-        PercentCov: 53113000.0000
+        PercentCov: 53109400.0000
       - Name: "zero mapped error"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
-        Count: 568
+        Count: 590
         AtLeast: 1
-        PercentCov: 56800.0000
+        PercentCov: 59000.0000
 
   - Name: "G2.MinMax node x value"
     TestCases: 
@@ -124,9 +124,9 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: -65536, Max: -65536}
-        Count: 6
+        Count: 5
         AtLeast: 1
-        PercentCov: 600.0000
+        PercentCov: 500.0000
       - Name: "Errval=65535"
         Type: "COUNT"
         Range: 
@@ -140,9 +140,9 @@ Models:
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 0, Max: 0}
-        Count: 568
+        Count: 590
         AtLeast: 1
-        PercentCov: 56800.0000
+        PercentCov: 59000.0000
       - Name: "EMErrval=131072"
         Type: "COUNT"
         Range: 
@@ -180,7 +180,7 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: -65536, Max: -65536}
-        Count: 6
+        Count: 5
         AtLeast: 1
-        PercentCov: 600.0000
+        PercentCov: 500.0000
 

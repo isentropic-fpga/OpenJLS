@@ -3,9 +3,9 @@ TestCase: "tb_jls_framer_osvvm"
 Scoreboards: 
   - Name:         "framer SB"
     ParentName:   "OSVVM"
-    ItemCount:    32778
+    ItemCount:    31192
     ErrorCount:   0
     ItemsChecked: 0
-    ItemsPopped:  32778
+    ItemsPopped:  31192
     ItemsDropped: 0
     FifoCount:    0

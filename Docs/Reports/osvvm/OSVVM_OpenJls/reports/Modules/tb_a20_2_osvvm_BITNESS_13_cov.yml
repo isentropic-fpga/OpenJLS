@@ -39,9 +39,9 @@ Models:
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 1, Max: 1}
-        Count: 13045
+        Count: 13103
         AtLeast: 1
-        PercentCov: 1304500.0000
+        PercentCov: 1310300.0000
       - Name: "mode=0 / k=MAX_K"
         Type: "COUNT"
         Range: 
@@ -63,17 +63,17 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
-        Count: 13187
+        Count: 13117
         AtLeast: 1
-        PercentCov: 1318700.0000
+        PercentCov: 1311700.0000
       - Name: "mode=1 / k=MAX_K"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 2, Max: 2}
-        Count: 10
+        Count: 22
         AtLeast: 1
-        PercentCov: 1000.0000
+        PercentCov: 2200.0000
 
   - Name: "G2.MinMax node x value"
     TestCases: 
@@ -103,17 +103,17 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
-        Count: 282
+        Count: 291
         AtLeast: 1
-        PercentCov: 28200.0000
+        PercentCov: 29100.0000
       - Name: "N=127"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 127, Max: 127}
-        Count: 205
+        Count: 207
         AtLeast: 1
-        PercentCov: 20500.0000
+        PercentCov: 20700.0000
       - Name: "A=0"
         Type: "COUNT"
         Range: 
@@ -175,23 +175,23 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 64, Max: 127}
-        Count: 12979
+        Count: 13027
         AtLeast: 1
-        PercentCov: 1297900.0000
+        PercentCov: 1302700.0000
       - Name: "A MSB=262144..524287"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 262144, Max: 524287}
-        Count: 4506
+        Count: 4498
         AtLeast: 1
-        PercentCov: 450600.0000
+        PercentCov: 449800.0000
       - Name: "TEMP MSB=262144..524287"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
           - {Min: 262144, Max: 524287}
-        Count: 4523
+        Count: 4516
         AtLeast: 1
-        PercentCov: 452300.0000
+        PercentCov: 451600.0000
 

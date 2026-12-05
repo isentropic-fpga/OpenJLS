@@ -29,30 +29,30 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
-        Count: 1004
+        Count: 983
         AtLeast: 1
-        PercentCov: 100400.0000
+        PercentCov: 98300.0000
       - Name: "raw only"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
-        Count: 1031
+        Count: 976
         AtLeast: 1
-        PercentCov: 103100.0000
+        PercentCov: 97600.0000
       - Name: "Golomb only"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
-        Count: 957
+        Count: 1059
         AtLeast: 1
-        PercentCov: 95700.0000
+        PercentCov: 105900.0000
       - Name: "raw and Golomb"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
-        Count: 1467
+        Count: 1441
         AtLeast: 1
-        PercentCov: 146700.0000
+        PercentCov: 144100.0000
 
   - Name: "G2.MinMax node x value"
     TestCases: 
@@ -82,25 +82,25 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 1106
+        Count: 1094
         AtLeast: 1
-        PercentCov: 110600.0000
+        PercentCov: 109400.0000
       - Name: "ValidLen=32"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 32, Max: 32}
-        Count: 233
+        Count: 230
         AtLeast: 1
-        PercentCov: 23300.0000
+        PercentCov: 23000.0000
       - Name: "Unary=0"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 0, Max: 0}
-        Count: 340
+        Count: 329
         AtLeast: 1
-        PercentCov: 34000.0000
+        PercentCov: 32900.0000
       - Name: "Unary=31"
         Type: "COUNT"
         Range: 
@@ -114,9 +114,9 @@ Models:
         Range: 
           - {Min: 3, Max: 3}
           - {Min: 0, Max: 0}
-        Count: 255
+        Count: 247
         AtLeast: 1
-        PercentCov: 25500.0000
+        PercentCov: 24700.0000
       - Name: "SuffixLen=14"
         Type: "COUNT"
         Range: 
@@ -130,9 +130,9 @@ Models:
         Range: 
           - {Min: 4, Max: 4}
           - {Min: 0, Max: 0}
-        Count: 247
+        Count: 238
         AtLeast: 1
-        PercentCov: 24700.0000
+        PercentCov: 23800.0000
       - Name: "RawLen=14"
         Type: "COUNT"
         Range: 

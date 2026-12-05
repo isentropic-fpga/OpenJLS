@@ -80,14 +80,14 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 24}
-        Count: 218
+        Count: 220
         AtLeast: 1
-        PercentCov: 21800.0000
+        PercentCov: 22000.0000
       - Name: "fullBeat"
         Type: "COUNT"
         Range: 
           - {Min: 25, Max: 25}
-        Count: 732
+        Count: 726
         AtLeast: 1
-        PercentCov: 73200.0000
+        PercentCov: 72600.0000
 

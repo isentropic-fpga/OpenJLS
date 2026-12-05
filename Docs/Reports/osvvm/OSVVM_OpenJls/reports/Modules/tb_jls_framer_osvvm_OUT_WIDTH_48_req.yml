@@ -2,9 +2,14 @@
   TestCases: 
   - TestName: "tb_jls_framer_osvvm"
     Status: PASSED
-    Results: {Goal: 18000, Passed: 20246, Errors: 0, Checked: 20246, AlertCount: {Failure: 0, Error: 0, Warning: 0}, DisabledAlertCount: {Failure: 0, Error: 0, Warning: 0}}
+    Results: {Goal: 18000, Passed: 20097, Errors: 0, Checked: 20097, AlertCount: {Failure: 0, Error: 0, Warning: 0}, DisabledAlertCount: {Failure: 0, Error: 0, Warning: 0}}
 - Requirement: "OJLS.FramerBackpressure"
   TestCases: 
   - TestName: "tb_jls_framer_osvvm"
     Status: PASSED
-    Results: {Goal: 11, Passed: 14, Errors: 0, Checked: 14, AlertCount: {Failure: 0, Error: 0, Warning: 0}, DisabledAlertCount: {Failure: 0, Error: 0, Warning: 0}}
+    Results: {Goal: 11, Passed: 75, Errors: 0, Checked: 75, AlertCount: {Failure: 0, Error: 0, Warning: 0}, DisabledAlertCount: {Failure: 0, Error: 0, Warning: 0}}
+- Requirement: "OJLS.FramerNoBubble"
+  TestCases: 
+  - TestName: "tb_jls_framer_osvvm"
+    Status: PASSED
+    Results: {Goal: 10, Passed: 10, Errors: 0, Checked: 10, AlertCount: {Failure: 0, Error: 0, Warning: 0}, DisabledAlertCount: {Failure: 0, Error: 0, Warning: 0}}

@@ -29,16 +29,16 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
-        Count: 219
+        Count: 189
         AtLeast: 1
-        PercentCov: 21900.0000
+        PercentCov: 18900.0000
       - Name: "end of line"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
-        Count: 196
+        Count: 226
         AtLeast: 1
-        PercentCov: 19600.0000
+        PercentCov: 22600.0000
 
   - Name: "G4.Run immediateBreak"
     TestCases: 
@@ -103,16 +103,16 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
-        Count: 366
+        Count: 374
         AtLeast: 1
-        PercentCov: 36600.0000
+        PercentCov: 37400.0000
       - Name: "end of image"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
-        Count: 49
+        Count: 41
         AtLeast: 1
-        PercentCov: 4900.0000
+        PercentCov: 4100.0000
 
   - Name: "G4.Run G2.MinMax startIdx"
     TestCases: 
@@ -140,30 +140,30 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
-        Count: 60
+        Count: 47
         AtLeast: 1
-        PercentCov: 6000.0000
+        PercentCov: 4700.0000
       - Name: "startIdxLo"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 3}
-        Count: 9
+        Count: 16
         AtLeast: 1
-        PercentCov: 900.0000
+        PercentCov: 1600.0000
       - Name: "startIdxMid"
         Type: "COUNT"
         Range: 
           - {Min: 4, Max: 10}
-        Count: 69
+        Count: 44
         AtLeast: 1
-        PercentCov: 6900.0000
+        PercentCov: 4400.0000
       - Name: "startIdxHi"
         Type: "COUNT"
         Range: 
           - {Min: 11, Max: 30}
-        Count: 277
+        Count: 308
         AtLeast: 1
-        PercentCov: 27700.0000
+        PercentCov: 30800.0000
       - Name: "startIdx31"
         Type: "COUNT"
         Range: 
