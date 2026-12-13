@@ -6,5 +6,5 @@ They are not covered by the GPL grant on the sources; see the licensing section 
 `fmax_vs_size.png`, `util_vs_size.png`, `fmax_vs_bitness.png` and `util_vs_bitness.png` come from the
 sweep tooling in `Scripts/`. `OpenJLS_arch.png` is drawn by hand.
 
-`arch/` holds the TikZ source of the architecture figure. `arch/build.sh` renders it in black and white
-and in colour (PDF and PNG) into `build/arch/`; it needs tectonic and pdftoppm.
+`arch/` holds the TikZ source of the architecture figure. `arch/build.sh` renders it plain and with
+screentone on the regular- and run-mode boxes (PDF and PNG) into `build/arch/`; it needs tectonic and pdftoppm.
