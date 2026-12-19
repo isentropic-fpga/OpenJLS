@@ -29,8 +29,8 @@ def fifo(depth):
 # BITNESS 8 widths, printed by GHDL from the elaborated top (A_WIDTH=14 ... SUFFIX_WIDTH=14).
 # Other configurations need their own widths; the width check below stops a stale table.
 TOKEN = layout([("mode", 3), ("ix", 8), ("ra", 8), ("rb", 8), ("rc", 8), ("q", 9), ("sign", 1), ("ritype", 1),
-                ("aq", 14), ("bq", 9), ("cq", 8), ("nq", 7), ("nn", 6), ("errval", 9), ("k", 4), ("rawlen", 5),
-                ("rawval", 14), ("rirunindex", 5)])
+                ("aq", 14), ("bq", 9), ("cq", 8), ("nq", 7), ("nn", 6), ("errval", 9), ("rierrval", 9), ("k", 4),
+                ("rawlen", 5), ("rawval", 14), ("rirunindex", 5)])
 RECORDS = {**{f"sreg{i}": TOKEN for i in range(1, 8)},
            "u_line_buffer.fifo_inst.r": fifo(4096), "u_byte_stuffer.fifo_inst.r": fifo(64),
            "u_byte_stuffer.byte_valid_fifo_inst.r": fifo(3)}
