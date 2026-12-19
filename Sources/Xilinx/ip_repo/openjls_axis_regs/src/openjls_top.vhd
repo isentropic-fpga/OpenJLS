@@ -142,7 +142,8 @@ architecture rtl of openjls_top is
     Cq         : signed(C_WIDTH - 1 downto 0);
     Nq         : unsigned(N_WIDTH - 1 downto 0);
     Nn         : unsigned(NN_WIDTH - 1 downto 0);
-    Errval     : signed(ERROR_WIDTH - 1 downto 0);
+    Errval     : signed(ERROR_WIDTH - 1 downto 0); -- regular, from Reg4
+    RiErrval   : signed(ERROR_WIDTH - 1 downto 0); -- run interruption, from Reg2
     k          : unsigned(K_WIDTH - 1 downto 0);
     RawLen     : unsigned(SUFFIXLEN_WIDTH - 1 downto 0);
     RawVal     : unsigned(SUFFIX_WIDTH - 1 downto 0);
@@ -165,6 +166,7 @@ architecture rtl of openjls_top is
     Nq         => (others => '0'),
     Nn         => (others => '0'),
     Errval     => (others => '0'),
+    RiErrval   => (others => '0'),
     k          => (others => '0'),
     RawLen     => (others => '0'),
     RawVal     => (others => '0'),
@@ -317,7 +319,7 @@ architecture rtl of openjls_top is
   signal sS4Err9C                           : signed(BITNESS downto 0);                               -- [-RANGE_P / 2, RANGE_P / 2 - 1]
   signal sS4Err9P                           : signed(BITNESS downto 0);                               -- [-RANGE_P / 2, RANGE_P / 2 - 1]
   signal sS4Err9M                           : signed(BITNESS downto 0);                               -- [-RANGE_P / 2, RANGE_P / 2 - 1]
-  -- Errval into Reg4: the BRAM chain when sS4UseBram, else sS4ErrOther, built from registers only
+  -- Regular Errval into Reg4: the BRAM chain when sS4UseBram, else sS4ErrOther, built from registers only
   signal sS4UseBram                         : std_logic;
   signal sS4ErrOther                        : signed(ERROR_WIDTH - 1 downto 0);
   signal sS4Errval                          : signed(ERROR_WIDTH - 1 downto 0);
@@ -489,7 +491,7 @@ begin
   -- psl assert always ((iRst = '0' and sStallLogic = '1') -> oReady = '0') report "openjls_top: oReady must stay low while the input latch is frozen (no dropped beat)";
   -- psl assert always ((iRst = '0' and iValid = '1' and oReady = '1') -> next (sValid = '1')) report "openjls_top: an accepted pixel (iValid and oReady) must be committed next cycle";
   -- psl assert always ((iRst = '0' and sStallLogic = '1') -> (sReg1V = '0' and sValid = '0')) report "openjls_top: stage 1 and the input latch must hold no pixel while the logic is frozen";
-  -- psl assert always ((sReg3.mode = token_run_interruption and sReg3.RiType = '1') -> sReg3.Errval /= 0) report "openjls_top: RI with RItype 1 must have Errval /= 0";
+  -- psl assert always ((sReg3.mode = token_run_interruption and sReg3.RiType = '1') -> sReg3.RiErrval /= 0) report "openjls_top: RI with RItype 1 must have Errval /= 0";
 
   postponed assert is_x(sRunCntReg) or sRunCntReg <= MAX_IMAGE_WIDTH
     report "openjls_top: run count past MAX_IMAGE_WIDTH" severity error;
@@ -960,7 +962,7 @@ begin
             v.Ra         := sS2RiRa;
             v.Rb         := sS2RiRb;
             v.RiType     := sS2RItype;
-            v.Errval     := resize(sS2RiErr18, v.Errval'length);
+            v.RiErrval   := resize(sS2RiErr18, v.RiErrval'length);
             v.RawLen     := resize(sS2RawLen, v.RawLen'length);
             v.RawVal     := resize(sS2RawVal, v.RawVal'length);
             v.RiRunIndex := sS2RiRunIndex;
@@ -1023,7 +1025,7 @@ begin
       RANGE_P => RANGE_P
     )
     port map (
-      iErrval => sReg2.Errval(BITNESS downto 0),
+      iErrval => sReg2.RiErrval(BITNESS downto 0),
       iRItype => sReg2.RiType,
       iRaGtRb => sReg2RiRaGtRb,
       oErrval => sS3RiErr19,
@@ -1052,7 +1054,7 @@ begin
       elsif (sCE3 = '1') then
         v := sReg2;
         if (sReg2.mode = token_run_interruption) then
-          v.Errval := resize(sS3RiErr19, v.Errval'length);
+          v.RiErrval := resize(sS3RiErr19, v.RiErrval'length);
         end if;
 
         sReg3    <= v;
@@ -1222,11 +1224,10 @@ begin
 
   sS4UseBram <= sReg3V and bool2bit(sReg3.mode = token_regular) and not sFwdRegHit and not sCtxRdUseAlt;
 
-  sS4ErrOther <= (others => '0') when sReg3V = '0' else
-                 resize(sS4Err9M, ERROR_WIDTH) when sReg3.mode = token_regular and sSpecUseM = '1' else
-                 resize(sS4Err9P, ERROR_WIDTH) when sReg3.mode = token_regular and sSpecUseP = '1' else
-                 resize(sS4Err9C, ERROR_WIDTH) when sReg3.mode = token_regular else
-                 sReg3.Errval;
+  sS4ErrOther <= (others => '0') when sReg3.mode /= token_regular else
+                 resize(sS4Err9M, ERROR_WIDTH) when sSpecUseM = '1' else
+                 resize(sS4Err9P, ERROR_WIDTH) when sSpecUseP = '1' else
+                 resize(sS4Err9C, ERROR_WIDTH);
 
   -- The BRAM chain arrives last; keep it to one 2:1 select before Reg4
   sS4Errval <= resize(sS4Err9D, ERROR_WIDTH) when sS4UseBram = '1' else
@@ -1238,7 +1239,7 @@ begin
       ERROR_WIDTH => BITNESS + 1
     )
     port map (
-      iErrVal => sReg3.Errval(BITNESS downto 0),
+      iErrVal => sReg3.RiErrval(BITNESS downto 0),
       iRiType => sReg3.RiType,
       oDelta  => sS4RiAqDelta
     );
@@ -1354,7 +1355,7 @@ begin
       RESET       => RESET
     )
     port map (
-      iErrVal     => sReg4.Errval(BITNESS downto 0),
+      iErrVal     => sReg4.RiErrval(BITNESS downto 0),
       iAqDelta    => sReg4RiAqDelta,
       iAq         => sReg4.Aq,
       iNq         => sReg4.Nq,
@@ -1415,7 +1416,7 @@ begin
     )
     port map (
       iK          => sReg5.k,
-      iErrval     => sReg5.Errval(BITNESS downto 0),
+      iErrval     => sReg5.RiErrval(BITNESS downto 0),
       iNn         => resize(sReg5.Nn, N_WIDTH),
       iNq         => sReg5.Nq,
       oMap        => sS6RiMap
@@ -1427,7 +1428,7 @@ begin
       MAPPED_ERRVAL_WIDTH => MAPPED_ERROR_VAL_WIDTH
     )
     port map (
-      iErrval             => sReg5.Errval(BITNESS downto 0),
+      iErrval             => sReg5.RiErrval(BITNESS downto 0),
       iRItype             => sReg5.RiType,
       iMap                => sS6RiMap,
       oEmErrVal           => sS6RiEmErrval
