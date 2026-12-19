@@ -1,0 +1,160 @@
+% Copyright (C) 2026 Vitor Mendes Camilo
+% SPDX-License-Identifier: GPL-3.0-only
+%
+% This file is part of OpenJLS. Available under GPLv3 or a
+% commercial license. See LICENSE and README for details.
+%
+% Pipeline figure with stage registers and signal names, two-column paper width (516 bp).
+\documentclass[tikz, border=0.5bp]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=1]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{patterns.meta, arrows.meta}
+\newcommand{\fs}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\tikzset{
+  t/.style={inner sep=0pt, align=center, font=\fs{5.5}{6.3}},
+  kt/.style={t, fill=white, inner sep=0.7bp},
+  b/.style={t, draw, line width=0.6bp, fill=white},
+  tip/.tip={Stealth[length=3.2bp 1.2, width=2.4bp 1.2]},
+  w/.style={line width=0.5bp, line join=miter, -{tip}},
+  l/.style={line width=0.5bp, line join=miter},
+  cx/.style={w, dash pattern=on 2bp off 1.1bp},
+  cl/.style={l, dash pattern=on 2bp off 1.1bp},
+  bar/.style={line width=0.5bp, rounded corners=1.5bp, draw, preaction={fill=white},
+              pattern={Lines[angle=45, distance=1.6bp, line width=0.3bp]}},
+  dots/.style={pattern={Dots[distance=2.4bp, radius=0.24bp]}},
+  hatch/.style={pattern={Lines[angle=-45, distance=3bp, line width=0.14bp]}},
+}
+\newcommand{\blk}[5]{\node[b, minimum width=#3bp, minimum height=#4bp] at (#1,#2) {#5};}
+% signal name above a wire: centre x, wire y, name
+\newcommand{\sig}[3]{\node[kt, anchor=south] at (#1,#2-0.7) {#3};}
+\newcommand{\dt}[2]{\fill (#1,#2) circle[radius=1.2bp];}
+\begin{document}
+\begin{tikzpicture}[x=1bp, y=-1bp]
+\foreach \x/\n in {58/Stage 1, 120/Stage 2, 183/Stage 3, 263/Stage 4, 340/Stage 5, 397/Stage 6, 447/Stage 7, 494/Output} {\node[t, font=\fs{6.5}{7}] at (\x,3) {\n};}
+\path[dots] (92,20) rectangle (422,128); \draw[line width=0.9bp] (92,20) rectangle (422,128);
+\path[hatch] (92,190) rectangle (422,252); \draw[line width=0.9bp] (92,190) rectangle (422,252);
+\node[kt, font=\fs{6.5}{7}\bfseries, anchor=north west] at (94,22) {Regular mode};
+\node[kt, font=\fs{6.5}{7}\bfseries, anchor=south west] at (157,250.5) {Run mode};
+\foreach \x in {26, 86, 150, 212, 310, 366, 424, 466} {\path[bar] (\x,10) rectangle (\x+4,256); \draw[w] (\x+2,264) -- (\x+2,256.5);}
+\node[b, minimum width=444bp, minimum height=12bp] at (248,270) {Flow control: one registered clock enable per stage};
+% Stage 1
+\foreach \y/\n in {143/iPixel, 152/iValid, 161/iSize} {\node[t, anchor=west] at (0,\y) {\n}; \draw[w] (17,\y) -- (26,\y); \draw[w] (30,\y) -- (37,\y);}
+\blk{54}{152}{34}{28}{Line\\buffer}
+\draw[w] (54,138) -- (54,119); \node[kt] at (54,128) {a, b, c, d};
+\blk{54}{110}{34}{18}{Local\\gradients}
+\draw[w] (54,101) -- (54,85); \node[kt] at (54,93) {D1..D3};
+\draw[w] (37,110) -- (33.5,110) -- (33.5,42) -- (37,42);
+\blk{54}{76}{34}{18}{Mode\\selection}
+\blk{54}{42}{34}{18}{Gradient\\quantizer}
+\draw[w] (71,42) -- (86,42); \sig{78}{42}{Q1..3}
+\draw[w] (71,76) -- (86,76); \sig{78}{76}{mode}
+\draw[w] (71,148) -- (86,148); \sig{78}{148}{a..d}
+\draw[w] (71,158) -- (86,158); \sig{78}{158}{Ix}
+% Stage 2
+\draw[w] (90,42) -- (99,42);
+\draw[w] (90,148) -- (95,148) -- (95,88) -- (99,88);
+\draw[w] (95,148) -- (95,206) -- (99,206); \draw[w] (95,206) -- (95,240) -- (99,240);
+\dt{95}{148} \dt{95}{206}
+\blk{115}{42}{32}{24}{Gradient\\merging,\\address}
+\blk{115}{88}{32}{18}{Edge\\predictor}
+\blk{115}{206}{32}{20}{RI type,\\error}
+\blk{115}{240}{32}{16}{Run scan\\FSM}
+\draw[w] (131,36) -- (150,36); \sig{140}{36}{Q}
+\draw[w] (131,48) -- (150,48); \sig{140}{48}{Sign}
+\draw[w] (131,88) -- (150,88); \sig{140}{88}{Px}
+\draw[w] (90,158) -- (150,158); \sig{122}{158}{Ix}
+\draw[w] (131,201) -- (150,201); \sig{140.5}{201}{Errval}
+\draw[w] (131,212) -- (150,212); \sig{140.5}{212}{RItype}
+\draw[w] (131,240) -- (150,240); \sig{140.5}{240}{Raw}
+\draw[w] (115,232) -- (115,216); \node[kt] at (115,224) {RIix};
+% Stage 3
+\foreach \y in {48, 57, 66} {\draw[w] (154,\y) -- (162,\y);}
+\blk{178}{57}{32}{30}{Clip\\bounds,\\clip\\errors}
+\draw[w] (194,49) -- (212,49); \sig{203}{49}{Lo, Hi}
+\draw[w] (194,65) -- (212,65); \node[kt, anchor=south] at (203,64.3) {AtLo,\\AtHi};
+\draw[w] (154,104) -- (162,104);
+\blk{178}{104}{32}{16}{Q match\\S3 = S4}
+\draw[w] (194,104) -- (212,104); \sig{203}{104}{match}
+\draw[w] (154,145) -- (162,145); \node[t, anchor=south] at (158,143) {Q};
+\blk{178}{147}{32}{22}{Context\\RAM}
+\draw[cx] (194,142) -- (212,142);
+\foreach \y in {201, 212} {\draw[w] (154,\y) -- (162,\y);}
+\blk{178}{206}{32}{20}{RI sign,\\modulo}
+\draw[w] (194,206) -- (212,206); \sig{203}{206}{Errval}
+% Stage 4
+\draw[w] (216,57) -- (222,57) -- (222,32) -- (233,32);
+\draw[l] (222,57) -- (222,102);
+\foreach \y in {52, 72, 102} {\draw[w] (222,\y) -- (233,\y);}
+\dt{222}{57} \dt{222}{52} \dt{222}{72}
+\foreach \y/\c in {34/C, 54/C + 1, 74/C $-$ 1, 104/RAM C} {\blk{254}{\y}{42}{13}{Errval, \c}}
+\foreach \y in {34, 54, 74} {\draw[w] (275,\y) -- (282,\y);}
+\draw[b] (282,27) -- (288,31) -- (288,77) -- (282,81) -- cycle;
+\draw[w] (288,54) -- (292,54) -- (292,82) -- (296,82);
+\draw[w] (275,104) -- (292,104) -- (292,98) -- (296,98);
+\draw[b] (296,75) -- (302,79) -- (302,101) -- (296,105) -- cycle;
+\draw[w] (302,90) -- (310,90);
+\draw[w] (299,116) -- (299,103.5); \node[kt, anchor=north] at (297.5,116) {useRAM};
+\draw[cx] (216,142) -- (280,142); \sig{240}{142}{A, B, C, N, Nn}
+\draw[cx] (262,142) -- (262,110.5); \dt{262}{142} \node[kt] at (262,124) {C};
+\draw[b] (280,136) -- (286,139.5) -- (286,156.5) -- (280,160) -- cycle;
+\draw[w] (216,120) -- (246,120) -- (246,131) -- (283,131) -- (283,137.5); \sig{232}{120}{match}
+\draw[cx] (286,148) -- (310,148); \node[t, anchor=south] at (298,146) {A..Nn};
+\draw[w] (216,206) -- (310,206); \sig{280}{206}{RI Errval}
+\draw[w] (226,206) -- (226,224) -- (234,224); \dt{226}{206}
+\blk{257}{224}{46}{13}{$|$Errval$|$ $-$ RItype}
+\draw[w] (280,224) -- (310,224); \sig{295}{224}{$\Delta$A}
+% Write back: regular, run
+\draw[cl] (331,157) -- (331,165) -- (174,165); \draw[cx] (174,165) -- (174,158.5);
+\draw[cl] (327,216) -- (327,177) -- (184,177); \draw[cx] (184,177) -- (184,158.5);
+\draw[cx] (274,165) -- (274,148) -- (280,148); \dt{274}{165}
+\draw[cx] (268,177) -- (268,154) -- (280,154); \dt{268}{177}
+\node[kt] at (232,165) {A', B', C', N'}; \node[kt] at (232,177) {A', N', Nn'};
+% C of the stage 5 pixel, A.13 decision
+\draw[cl] (317,148) -- (317,14.5) -- (227,14.5) -- (227,76);
+\foreach \y in {36, 56, 76} {\draw[cx] (227,\y) -- (233,\y);}
+\dt{317}{148} \dt{227}{36} \dt{227}{56}
+\node[kt] at (263,14.5) {C in stage 5};
+\draw[w] (332,138) -- (332,126) -- (285,126) -- (285,79.5); \node[kt] at (299,126) {Dec, Inc};
+% Stage 5
+\draw[w] (314,90) -- (366,90); \sig{354}{90}{Errval}
+\draw[w] (342,90) -- (342,138); \dt{342}{90}
+\draw[cx] (314,148) -- (326,148);
+\draw[cl] (321,148) -- (321,229); \draw[cx] (321,180) -- (337,180); \draw[cx] (321,229) -- (326,229); \dt{321}{148} \dt{321}{180}
+\blk{343}{148}{34}{20}{Update\\A, B, C, N}
+\blk{350}{180}{26}{14}{Compute\\k}
+\blk{343}{226}{34}{20}{Update\\A, N, Nn}
+\draw[w] (363,180) -- (366,180);
+\draw[w] (314,206) -- (366,206); \draw[w] (343,206) -- (343,216); \dt{343}{206} \node[kt, anchor=south] at (342,205.3) {RI Errval};
+\draw[w] (314,224) -- (326,224);
+% Stage 6
+\draw[w] (370,90) -- (377,90); \draw[w] (370,206) -- (377,206);
+\draw[l] (370,180) -- (392,180); \draw[w] (392,180) -- (392,100.5); \draw[w] (392,180) -- (392,196); \dt{392}{180}
+\sig{380}{180}{k}
+\node[kt] at (392,140) {B, N};
+\node[kt, anchor=west] at (393.5,185.5) {N, Nn};
+\blk{392}{90}{30}{20}{Error\\mapping}
+\blk{392}{206}{30}{20}{map, error\\mapping}
+\draw[w] (407,90) -- (411,90) -- (411,144) -- (414,144);
+\draw[w] (407,206) -- (411,206) -- (411,154) -- (414,154);
+\node[kt, rotate=90] at (411,115) {MErrval}; \node[kt, rotate=90] at (411,171) {EMErrval};
+\draw[b] (414,138) -- (420,141.5) -- (420,156.5) -- (414,160) -- cycle;
+\draw[w] (420,149) -- (424,149);
+% Stage 7
+\draw[w] (428,149) -- (433,149);
+\draw[w] (428,180) -- (447,180) -- (447,160); \node[kt, anchor=north] at (447,181.5) {k, mode,\\RUNindex};
+\blk{447}{149}{28}{22}{Golomb\\coder}
+\draw[w] (461,149) -- (466,149);
+% Raw run bits ride the registers
+\foreach \a/\b in {154/212, 216/310, 314/366, 370/424, 428/466} {\draw[w] (\a,240) -- (\b,240);}
+\node[kt] at (263,240) {RawLen, RawVal};
+% Output
+\draw[w] (470,149) -- (474,149) -- (474,36) -- (478,36); \node[kt, inner ysep=0.1bp, rotate=90] at (474.1,92) {unary, suffix};
+\draw[l] (470,240) -- (474,240) -- (474,149); \node[kt, inner ysep=0.1bp, rotate=90] at (474.1,196) {RawLen, RawVal};
+\foreach \y/\n in {36/Bit packer, 74/Accumulator, 112/FIFO, 150/Byte stuffer, 188/JLS framer} {\blk{496}{\y}{35}{14}{\n} \path[bar] (478.5,\y+7) rectangle (513.5,\y+11);}
+\foreach \y/\n in {47/word, 85/bytes, 123/bytes, 161/bytes} {\draw[w] (495,\y) -- (495,\y+20); \node[kt, anchor=west] at (497,\y+9) {\n};}
+\draw[l] (513,112) -- (515.5,112) -- (515.5,270); \draw[w] (515.5,270) -- (470,270); \node[kt] at (494,270) {almostFull};
+\draw[w] (501,199) -- (501,240); \node[kt] at (501,218) {oData,\\oValid,\\oLast}; \node[t] at (495,247) {AXI Stream};
+\draw[w] (484,240) -- (484,199); \node[kt, rotate=90] at (484,219) {iReady};
+\end{tikzpicture}
+\end{document}
