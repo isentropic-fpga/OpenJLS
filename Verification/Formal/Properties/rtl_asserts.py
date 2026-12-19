@@ -125,7 +125,7 @@ TOP_PROPS = {
     "wr_range": "(sCtxWrEn = '1' and sCE4 = '1') -> sReg4.Q < RAM_DEPTH",
 }
 # Context fields written back fit their stored widths: the ag.py ctx_regular/ctx_ri chains with ctx_init
-TOP_SKIP = (843, 845, 848, 851, 853)
+TOP_SKIP = (845, 847, 850, 853, 855)
 # Previous-cycle copies for lb_stable (GHDL analysis rejects PSL stable/prev); pRst starts '1'
 PREV_DECL = ("  signal pW : unsigned(log2ceil(MAX_IMAGE_WIDTH + 1) - 1 downto 0);\n"
              "  signal pH : unsigned(log2ceil(MAX_IMAGE_HEIGHT + 1) - 1 downto 0);\n  signal pRst : std_logic := '1';")
@@ -134,7 +134,7 @@ PREV_BODY = "  pW <= sImageWidth when rising_edge(iClk);\n  pH <= sImageHeight w
             "  -- Framer guarantee (jls_framer check, fr_last): it ends only images it started\n" \
             "  -- psl assume always ((iRst = '0' and oValid = '1' and iReady = '1' and oLast = '1') -> sImagesInFlight > 0);\n"
 TOP_KEEP = ["u_line_buffer", "u_a4", "u_a4_1", "u_a4_2", "u_a14", "u_a15_16", "u_a20_1"]
-RI_PSL = "sReg3.RiType = '1') -> sReg3.Errval /= 0"
+RI_PSL = "sReg3.RiType = '1') -> sReg3.RiErrval /= 0"
 CHECKS["openjls_top"] = dict(top=True, keep=TOP_KEEP, skip=TOP_SKIP + (RI_PSL,), props=TOP_PROPS)
 # The RI Errval PSL alone, with the run path from line_buffer to A.18 kept
 CHECKS["openjls_top RI Errval"] = dict(top=True, keep=["u_line_buffer", "u_a14", "u_a15_16", "u_a17", "u_a18", "u_a19"],
