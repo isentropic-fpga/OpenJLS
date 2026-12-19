@@ -140,10 +140,8 @@
 \path[shp, line width=1bp*\lw, fill=white, draw=black] (1018,353) rectangle (1057,385);
 \node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1037,369) {A.9};
 \node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (971,406) {S5 C[Q] - 1};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1103,258) -- (1131,267) -- (1131,329) -- (1103,338) -- cycle;
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1117,298) {Mux};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1014,463) {RI Errval};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1162,345) {Mode};
+\path[shp, line width=1bp*\lw, fill=white, draw=black] (1103,253) -- (1131,262) -- (1131,324) -- (1103,333) -- cycle;
+\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1117,293) {Mux};
 \node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1092,1086) {A\prm{}, B\prm{}, C\prm{}, N\prm{}};
 \node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1092,1066) {A\prm{}, N\prm{}, Nn\prm{}};
 \node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (2191,515) {iReady};
@@ -184,9 +182,8 @@
 \draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (1057,293) -- (1103,293);
 \draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (1057,369) -- (1079,369) -- (1079,312) -- (1103,312);
 \draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (833,603) -- (890,603);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (900,603) -- (910,603) -- (910,470) -- (1091,470) -- (1091,330) -- (1103,330);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (1117,352) -- (1117,333);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (1144,345) -- (1125,345) -- (1125,331);
+\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (900,603) -- (1187,603);
+\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (1117,352) -- (1117,328);
 \draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (808,385) -- (808,436) -- (890,436);
 \draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (900,436) -- (1107,436) -- (1107,378);
 \draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (2170,515) -- (2134,515);
@@ -260,7 +257,7 @@
 \draw[ctxwire, draw=black, line width=1bp*\lw, -{wire tip}] (971,170) -- (971,157);
 \draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (1057,141) -- (1144,141);
 \draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (1158,196) -- (1158,180);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (1131,298) -- (1137,298) -- (1137,167) -- (1144,167);
+\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (1131,293) -- (1137,293) -- (1137,167) -- (1144,167);
 \path[line width=1bp, draw=black] (1714,745) rectangle (1944,937);
 \path[reg, line width=1bp, rounded corners=2.9bp] (1730,773) ++(14,-13) rectangle ++(9.6,26);
 \node[lbl, anchor=west, font=\fs{12}{14.04}] at (1780,773) {Register};
@@ -314,9 +311,7 @@
 \draw[wire, line width=1bp, -{wire tip}] (1000,293) -- (1018,293);
 \draw[wire, line width=1bp, -{wire tip}] (1000,369) -- (1018,369);
 \draw[wire, line width=1bp, -{wire tip}] (1197,155) -- (1384,155);
-\draw[wire, line width=1bp, -{wire tip}] (1207,155) -- (1207,816) -- (1263,816);
-\draw[wire, line width=1bp, -{wire tip}] (1207,349) -- (1238,349);
-\fill (1207,349) circle[radius=2.6bp];
+\draw[wire, line width=1bp, -{wire tip}] (1207,155) -- (1207,349) -- (1238,349);
 \fill (1207,155) circle[radius=2.6bp];
 \draw[wire, line width=1bp, -{wire tip}] (1394,155) -- (1418,155) -- (1418,175) -- (1431,175);
 \node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (1252,152) {Errval};
@@ -328,10 +323,9 @@
 \draw[wire, line width=1bp, -{wire tip}] (1394,600) -- (1417,600);
 \node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (1342,598) {k};
 \draw[wire, line width=1bp, -{wire tip}] (1436,566) -- (1436,584);
-\node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (1436,564) {Errval};
 \draw[wire, line width=1bp, -{wire tip}] (1456,603) -- (1465,603);
-\busnet{}{{(1484,640) -- (1484,622)}}
-\node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (1484,642) {Errval,\\RItype};
+\draw[wire, line width=1bp, -{wire tip}] (1484,640) -- (1484,622);
+\node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (1484,642) {RItype};
 \path[shp, line width=1bp, fill=white, draw=black] (1542,467) -- (1556,472) -- (1556,502) -- (1542,507) -- cycle;
 \draw[wire, line width=1bp, -{wire tip}] (1470,185) -- (1528,185) -- (1528,477) -- (1542,477);
 \draw[wire, line width=1bp, -{wire tip}] (1504,596) -- (1532,596) -- (1532,497) -- (1542,497);
@@ -356,11 +350,17 @@
 \node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1010,669) {A.23\,$\Delta$};
 \draw[wire, line width=1bp, -{wire tip}] (910,603) -- (910,669) -- (990,669);
 \fill (910,603) circle[radius=2.6bp];
-\node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (950,667) {Errval};
+\node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (1048,601) {Errval};
 \draw[wire, line width=1bp, -{wire tip}] (1010,706) -- (1010,688);
 \node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (1010,708) {RItype};
 \draw[wire, line width=1bp, -{wire tip}] (1029,669) -- (1187,669);
 \node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (1108,667) {$\Delta$A};
-\draw[wire, line width=1bp, -{wire tip}] (1196,669) -- (1230,669) -- (1230,800) -- (1263,800);
+\draw[wire, line width=1bp, -{wire tip}] (1196,669) -- (1210,669) -- (1210,816) -- (1263,816);
+\draw[wire, line width=1bp, -{wire tip}] (1196,603) -- (1230,603) -- (1230,800) -- (1263,800);
+\draw[wire, line width=1bp, -{wire tip}] (1230,603) -- (1230,566) -- (1384,566);
+\fill (1230,603) circle[radius=2.6bp];
+\node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (1300,564) {Errval};
+\draw[wire, line width=1bp, -{wire tip}] (1393,566) -- (1484,566) -- (1484,584);
+\fill (1436,566) circle[radius=2.6bp];
 \end{tikzpicture}
 \end{document}
