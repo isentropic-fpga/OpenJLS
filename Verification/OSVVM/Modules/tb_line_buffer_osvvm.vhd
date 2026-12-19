@@ -352,6 +352,16 @@ begin
     reset_after(6, 6, 3);
     reset_after(6, 6, 33);
 
+    -- One-row image at the earliest legal cycle after reset: a pixel leaked into
+    -- the FIFO would show up as b/c/d of the taller image
+    for w in 4 to 6 loop
+      iWidth  <= to_unsigned(w, W_W);
+      iHeight <= to_unsigned(1, H_W);
+      apply_reset(clk, rst, 4, '1');
+      run_image(w, 1, false);
+      run_image(w, 3, false);
+    end loop;
+
     WriteBin(cov);
     AffirmIf(GetAlertLogID("CoverageClosure"), IsCovered(cov), "row x col position coverage closed");
     affirm_covered(cfg, "width x height extremes coverage closed");
