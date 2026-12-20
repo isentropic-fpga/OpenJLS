@@ -196,7 +196,7 @@ Demo projects: \url{https://github.com/isentropic-fpga/OpenJLS-Demos}
   \fmax{}       & \about430\,MHz\footnotemark[5] \\
   Interface     & Ready/valid stream\footnotemark[6] \\
   Memory        & On-chip only\footnotemark[7] \\
-  Resources     & 5.6--8.1k LUT, 2.2--2.8k FF\footnotemark[8] \\
+  Resources     & 5.7--8.3k LUT, 2.2--2.9k FF\footnotemark[8] \\
   Portability   & Vendor-agnostic VHDL \\
   \bottomrule
 \end{tabularx}
@@ -473,9 +473,9 @@ the default strategy and near-identical across strategies.
 \subsection{Image width sweep}
 \texttt{BITNESS = 12}, \texttt{MAX\_IMAGE\_WIDTH} from 4096 to 65535. The design is
 not congestion-bound (no run reports a congested region), but the critical paths are spread across blocks, so the winning strategy shifts with image size and with netlist
-changes; the best-of band (\about417--445\,MHz) is the headline figure.
-Strategies differ by 10--72\,MHz per size, and a default run lands up to
-\about72\,MHz below it.
+changes; the best-of band (\about396--436\,MHz) is the headline figure.
+Strategies differ by 12--53\,MHz per size, and a default run lands up to
+\about53\,MHz below it.
 Logic is essentially constant with image size; only the line-buffer BRAM scales
 with width.
 
@@ -494,12 +494,12 @@ with width.
   \toprule
   \hd{MAX\_IMAGE\_WIDTH} & \hd{Default} & \hd{EPRPO} & \hd{NetDelay} & \hd{Congestion} \\
   \midrule
-  4096 & 396.0 & 434.8 & \textbf{444.6} & 413.7 \\
-  8192 & 424.6 & 428.8 & 427.5 & \textbf{435.0} \\
-  12288 & 424.6 & \textbf{432.1} & 423.7 & 395.3 \\
-  16384 & 417.5 & \textbf{438.4} & 438.2 & 419.5 \\
-  32768 & 396.4 & 402.2 & 399.8 & \textbf{417.2} \\
-  65535 & 354.1 & \textbf{426.3} & 413.1 & 368.2 \\
+  4096 & 390.0 & 411.9 & 402.4 & \textbf{423.9} \\
+  8192 & 402.4 & 424.8 & 425.5 & \textbf{432.0} \\
+  12288 & 398.2 & 411.5 & \textbf{436.3} & 422.8 \\
+  16384 & 427.0 & \textbf{429.4} & 421.9 & 417.7 \\
+  32768 & 377.5 & 401.1 & \textbf{430.5} & 389.6 \\
+  65535 & 365.1 & 356.2 & \textbf{395.7} & 351.6 \\
   \bottomrule
 \end{tabular}
 \end{table}
@@ -519,20 +519,20 @@ with width.
   \toprule
   \hd{MAX\_IMAGE\_WIDTH} & \hd{LUT} & \hd{FF} & \hd{BRAM} \\
   \midrule
-  4096 & 6613 & 2449 & 2.5 \\
-  8192 & 6706 & 2512 & 4.0 \\
-  12288 & 6662 & 2520 & 5.5 \\
-  16384 & 6675 & 2527 & 6.5 \\
-  32768 & 6650 & 2553 & 13.0 \\
-  65535 & 6728 & 2551 & 25.0 \\
+  4096 & 6649 & 2478 & 2.5 \\
+  8192 & 6672 & 2538 & 4.0 \\
+  12288 & 6717 & 2529 & 5.5 \\
+  16384 & 6697 & 2547 & 6.5 \\
+  32768 & 6701 & 2606 & 13.0 \\
+  65535 & 6739 & 2549 & 25.0 \\
   \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Pixel depth sweep}
 \texttt{MAX\_IMAGE\_WIDTH = 12288}, \texttt{BITNESS} from 8 to 16. Best-of \fmax{}
-falls from \about450\,MHz at 8 bits to \about430\,MHz at 12 and 14 bits and
-\about400\,MHz at 16 bits. At every depth the timing is balanced across the pipeline: no single block limits the clock. Logic and line-buffer BRAM both grow with depth.
+falls from \about460\,MHz at 8 bits to \about430\,MHz at 12 bits and
+\about410\,MHz at 14 and 16 bits. At every depth the timing is balanced across the pipeline: no single block limits the clock. Logic and line-buffer BRAM both grow with depth.
 
 \begin{figure}[H]
   \centering
@@ -549,11 +549,11 @@ falls from \about450\,MHz at 8 bits to \about430\,MHz at 12 and 14 bits and
   \toprule
   \hd{BITNESS} & \hd{Default} & \hd{EPRPO} & \hd{NetDelay} & \hd{Congestion} \\
   \midrule
-  8 & 421.4 & \textbf{453.1} & 443.1 & 430.7 \\
-  10 & 428.4 & 374.7 & 434.8 & \textbf{442.5} \\
-  12 & 424.6 & \textbf{432.1} & 423.7 & 395.3 \\
-  14 & 399.7 & 410.7 & \textbf{427.0} & 411.9 \\
-  16 & \textbf{402.4} & 392.5 & 388.4 & \textbf{402.4} \\
+  8 & 435.7 & 429.0 & \textbf{465.1} & 439.8 \\
+  10 & 403.2 & 434.8 & 436.5 & \textbf{439.4} \\
+  12 & 398.2 & 411.5 & \textbf{436.3} & 422.8 \\
+  14 & 346.9 & 406.2 & \textbf{415.8} & 397.9 \\
+  16 & 395.9 & 370.4 & 404.7 & \textbf{410.2} \\
   \bottomrule
 \end{tabular}
 \end{table}
@@ -573,11 +573,11 @@ falls from \about450\,MHz at 8 bits to \about430\,MHz at 12 and 14 bits and
   \toprule
   \hd{BITNESS} & \hd{LUT} & \hd{FF} & \hd{BRAM} \\
   \midrule
-  8 & 5586 & 2206 & 3.5 \\
-  10 & 6106 & 2368 & 4.0 \\
-  12 & 6662 & 2520 & 5.5 \\
-  14 & 7323 & 2669 & 6.5 \\
-  16 & 8090 & 2819 & 7.5 \\
+  8 & 5655 & 2236 & 3.5 \\
+  10 & 6134 & 2347 & 4.0 \\
+  12 & 6717 & 2529 & 5.5 \\
+  14 & 7392 & 2683 & 6.5 \\
+  16 & 8259 & 2853 & 7.5 \\
   \bottomrule
 \end{tabular}
 \end{table}
@@ -604,6 +604,10 @@ both RTL and post-synthesis (gate-level) stages, and by formal proofs:
         images streamed with no reset between them, plus the ISO/IEC 14495-1 vectors.
   \item \textbf{Design contracts} --- Embedded PSL assertions (ready/valid handshake protocol, internal handshakes) on every run.
   \item \textbf{Post-synthesis} --- The stress test and a golden-model subset re-run on the synthesized netlist.
+  \item \textbf{Netlist equivalence} --- Proof over every input sequence (YosysHQ EQY) that the
+        synthesis netlist computes the same outputs as the RTL, cycle by cycle.
+  \item \textbf{Mutation} --- Each mutant changes one line of the RTL; the other suites must catch it,
+        or the change must be shown not to affect an output.
   \item \textbf{Hardware-in-the-loop} --- The golden-model comparison on silicon: the full 5659-image corpus, including the 84 full-size originals, and the 6000 no-reset stream images, encoded on a PYNQ-Z2 FPGA and byte-compared against CharLS. Run by the EncodeOverEthernet project in \href{https://github.com/isentropic-fpga/OpenJLS-Demos}{OpenJLS-Demos}.
 \end{itemize}
 
@@ -647,22 +651,26 @@ simulation; their 84 full-size originals are part of the corpus but run on hardw
   \midrule
   NVC code coverage       & info & 99.7\% & Statement coverage\footnotemark[9] \\
   OSVVM suite             & PASS & 100\%  & 281 tests\footnotemark[10] \\
-  Formal                  & PASS & 100\%  & 396/396 checks\footnotemark[11] \\
+  Formal                  & PASS & 100\%  & 400/400 checks\footnotemark[11] \\
   Golden model            & PASS & 100\%  & 11575/11575 images\footnotemark[12] \\
   Post-synth OSVVM        & PASS & 100\%  & Control-plane stress\footnotemark[13] \\
   Post-synth golden model & PASS & 100\%  & 169/169 images\footnotemark[14] \\
-  HIL golden model        & PASS & 100\%  & 11659/11659 images\footnotemark[15] \\
+  Netlist equivalence     & PASS & 100\%  & 740/740 parts\footnotemark[15] \\
+  Mutation                & PASS & 100\%  & 2351/2351 mutants\footnotemark[16] \\
+  HIL golden model        & PASS & 100\%  & 11659/11659 images\footnotemark[17] \\
   \bottomrule
 \end{tabular}
 \end{table}
 \footnotetext[9]{Per-DUT-file breakdown.}
-\footnotetext[10]{37\,001\,113 affirmations (module + top + AXI wrappers).}
-\footnotetext[11]{340 full proofs, 56 fault-injection checks that fail as required.}
+\footnotetext[10]{37\,921\,183 affirmations (module + top + AXI wrappers).}
+\footnotetext[11]{343 full proofs, 57 fault-injection checks that fail as required.}
 \footnotetext[12]{Byte-exact vs CharLS: 5575 from reset, 6000 streamed with no reset, and 1500 random streams.}
 \footnotetext[13]{155\,471 affirmations on the gate-level netlist.}
 \footnotetext[14]{8-bit images up to 0.05\,MP, byte-exact vs CharLS.}
-\footnotetext[15]{Byte-exact vs CharLS on PYNQ-Z2 silicon at 100\,MHz: 5659 from reset, 6000 streamed with no reset.}
-\setcounter{footnote}{15}
+\footnotetext[15]{\texttt{BITNESS} 8, $4096 \times 4096$. RAM contents and implementation steps after synthesis are not covered.}
+\footnotetext[16]{2140 caught by the suites, 211 shown not to change an output.}
+\footnotetext[17]{Byte-exact vs CharLS on PYNQ-Z2 silicon at 100\,MHz: 5659 from reset, 6000 streamed with no reset.}
+\setcounter{footnote}{17}
 
 %======================================================================
 \section{Revision and contact}

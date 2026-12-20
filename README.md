@@ -11,7 +11,7 @@ OpenJLS is an open, openly verified JPEG-LS encoder IP core for FPGAs - the open
 
 It implements the JPEG-LS standard (ISO/IEC 14495-1 / ITU-T T.87), a low-complexity lossless image codec reaching ~1.6:1 on natural photographs. Every release is checked byte-exact against an independent reference encoder on silicon, at RTL and on a post-synthesis subset: 5659 corpus images at 8–16 bits, each encoded from reset, plus 6000 same-size images streamed with no reset between them (11659 encodes on silicon, 11575 at RTL). Formal proofs cover the control logic, the T.87 arithmetic and the bit/byte streams.
 
-OpenJLS reaches ~430 MHz with 12-bit pixels on a Xilinx UltraScale+ ZU7EG (the MPSoC family used in onboard processors such as the Xiphos Q8), processing one pixel per clock (~430 Mpixel/s) for ~6.7k LUTs and no external memory; 8-bit reaches ~450 MHz and 16-bit ~400 MHz. It handles single-component (grayscale) data, so a multi-band sensor instantiates one compressor per band - resource usage is low enough that all bands run in parallel cheaply.
+OpenJLS reaches ~430 MHz with 12-bit pixels on a Xilinx UltraScale+ ZU7EG (the MPSoC family used in onboard processors such as the Xiphos Q8), processing one pixel per clock (~430 Mpixel/s) for ~6.7k LUTs and no external memory; 8-bit reaches ~460 MHz and 16-bit ~410 MHz. It handles single-component (grayscale) data, so a multi-band sensor instantiates one compressor per band - resource usage is low enough that all bands run in parallel cheaply.
 
 The RTL is vendor-neutral by construction (plain VHDL-1993 on open-logic memory primitives, which are VHDL-2008) and builds in any synthesis tool; the figures above were characterized on Xilinx.
 
@@ -43,7 +43,7 @@ The RTL is vendor-neutral by construction (plain VHDL-1993 on open-logic memory 
 | **f<sub>max</sub>** | ~430 MHz<sup>5</sup> |
 | **Interface** | Ready/valid stream<sup>6</sup> |
 | **Memory** | On-chip only<sup>7</sup> |
-| **Resources** | 5.6–8.1k LUT, 2.2–2.8k FF<sup>8</sup> |
+| **Resources** | 5.7–8.3k LUT, 2.2–2.9k FF<sup>8</sup> |
 | **Portability** | Vendor-agnostic VHDL |
 
 <sub>
@@ -167,12 +167,12 @@ Each configuration is implemented with four Vivado strategies. fmax tables in MH
 
 | `MAX_IMAGE_WIDTH` | Default | ExplorePostRoutePhysOpt | NetDelay_high | Congestion_SpreadLogic_high |
 |------------------:|--------:|------------------------:|--------------:|----------------------------:|
-| 4096 | 396.0 | 434.8 | **444.6** | 413.7 |
-| 8192 | 424.6 | 428.8 | 427.5 | **435.0** |
-| 12288 | 424.6 | **432.1** | 423.7 | 395.3 |
-| 16384 | 417.5 | **438.4** | 438.2 | 419.5 |
-| 32768 | 396.4 | 402.2 | 399.8 | **417.2** |
-| 65535 | 354.1 | **426.3** | 413.1 | 368.2 |
+| 4096 | 390.0 | 411.9 | 402.4 | **423.9** |
+| 8192 | 402.4 | 424.8 | 425.5 | **432.0** |
+| 12288 | 398.2 | 411.5 | **436.3** | 422.8 |
+| 16384 | 427.0 | **429.4** | 421.9 | 417.7 |
+| 32768 | 377.5 | 401.1 | **430.5** | 389.6 |
+| 65535 | 365.1 | 356.2 | **395.7** | 351.6 |
 
 ### Resource usage vs `MAX_IMAGE_WIDTH`
 
@@ -181,12 +181,12 @@ Each configuration is implemented with four Vivado strategies. fmax tables in MH
 
 | `MAX_IMAGE_WIDTH` | LUTs | FFs | BRAM tiles |
 |------------------:|-----:|----:|-----------:|
-| 4096 | 6613 | 2449 | 2.5 |
-| 8192 | 6706 | 2512 | 4.0 |
-| 12288 | 6662 | 2520 | 5.5 |
-| 16384 | 6675 | 2527 | 6.5 |
-| 32768 | 6650 | 2553 | 13.0 |
-| 65535 | 6728 | 2551 | 25.0 |
+| 4096 | 6649 | 2478 | 2.5 |
+| 8192 | 6672 | 2538 | 4.0 |
+| 12288 | 6717 | 2529 | 5.5 |
+| 16384 | 6697 | 2547 | 6.5 |
+| 32768 | 6701 | 2606 | 13.0 |
+| 65535 | 6739 | 2549 | 25.0 |
 
 ### Maximum frequency vs `BITNESS`
 
@@ -195,11 +195,11 @@ Each configuration is implemented with four Vivado strategies. fmax tables in MH
 
 | `BITNESS` | Default | ExplorePostRoutePhysOpt | NetDelay_high | Congestion_SpreadLogic_high |
 |----------:|--------:|------------------------:|--------------:|----------------------------:|
-| 8 | 421.4 | **453.1** | 443.1 | 430.7 |
-| 10 | 428.4 | 374.7 | 434.8 | **442.5** |
-| 12 | 424.6 | **432.1** | 423.7 | 395.3 |
-| 14 | 399.7 | 410.7 | **427.0** | 411.9 |
-| 16 | **402.4** | 392.5 | 388.4 | **402.4** |
+| 8 | 435.7 | 429.0 | **465.1** | 439.8 |
+| 10 | 403.2 | 434.8 | 436.5 | **439.4** |
+| 12 | 398.2 | 411.5 | **436.3** | 422.8 |
+| 14 | 346.9 | 406.2 | **415.8** | 397.9 |
+| 16 | 395.9 | 370.4 | 404.7 | **410.2** |
 
 ### Resource usage vs `BITNESS`
 
@@ -208,11 +208,11 @@ Each configuration is implemented with four Vivado strategies. fmax tables in MH
 
 | `BITNESS` | LUTs | FFs | BRAM tiles |
 |----------:|-----:|----:|-----------:|
-| 8 | 5586 | 2206 | 3.5 |
-| 10 | 6106 | 2368 | 4.0 |
-| 12 | 6662 | 2520 | 5.5 |
-| 14 | 7323 | 2669 | 6.5 |
-| 16 | 8090 | 2819 | 7.5 |
+| 8 | 5655 | 2236 | 3.5 |
+| 10 | 6134 | 2347 | 4.0 |
+| 12 | 6717 | 2529 | 5.5 |
+| 14 | 7392 | 2683 | 6.5 |
+| 16 | 8259 | 2853 | 7.5 |
 
 ---
 
@@ -224,20 +224,24 @@ OpenJLS is verified in [NVC](https://www.nickg.me.uk/nvc/) at RTL and gate level
 |---|---|---|---|
 | NVC code coverage | info | 99.7% | Statement coverage<sup>1</sup> |
 | OSVVM suite | PASS | 100% | 281 tests<sup>2</sup> |
-| Formal | PASS | 100% | 396/396 checks<sup>3</sup> |
+| Formal | PASS | 100% | 400/400 checks<sup>3</sup> |
 | Golden model | PASS | 100% | 11575/11575 images<sup>4</sup> |
 | Post-synth OSVVM | PASS | 100% | Control-plane stress<sup>5</sup> |
 | Post-synth golden model | PASS | 100% | 169/169 images<sup>6</sup> |
-| HIL golden model | PASS | 100% | 11659/11659 images<sup>7</sup> |
+| Netlist equivalence | PASS | 100% | 740/740 parts<sup>7</sup> |
+| Mutation | PASS | 100% | 2351/2351 mutants<sup>8</sup> |
+| HIL golden model | PASS | 100% | 11659/11659 images<sup>9</sup> |
 
 <sub>
 <sup>1</sup> Per-file breakdown and the review of each uncovered line are in the verification report.<br>
-<sup>2</sup> 37,001,113 affirmations (module + top + AXI wrappers).<br>
-<sup>3</sup> 340 full proofs, 56 fault-injection checks that fail as required.<br>
+<sup>2</sup> 37,921,183 affirmations (module + top + AXI wrappers).<br>
+<sup>3</sup> 343 full proofs, 57 fault-injection checks that fail as required.<br>
 <sup>4</sup> Byte-exact vs CharLS: 5575 from reset, 6000 same-size images streamed with no reset between them, and 1500 random streams.<br>
 <sup>5</sup> 155,471 affirmations on the gate-level netlist.<br>
 <sup>6</sup> 8-bit images up to 0.05 MP, byte-exact vs CharLS.<br>
-<sup>7</sup> Byte-exact vs CharLS on PYNQ-Z2 silicon at 100 MHz: 5659 from reset, 6000 same-size images streamed with no reset between them.
+<sup>7</sup> Proof that the Vivado synthesis netlist matches the RTL cycle by cycle, at <code>BITNESS</code> 8 and 4096×4096; RAM contents and implementation steps after synthesis are not covered.<br>
+<sup>8</sup> Single-line RTL changes: 2140 caught by the suites, 211 shown not to change an output.<br>
+<sup>9</sup> Byte-exact vs CharLS on PYNQ-Z2 silicon at 100 MHz: 5659 from reset, 6000 same-size images streamed with no reset between them.
 </sub>
 
 - **OSVVM** — 32 module testbenches against independent T.87 reference models, a top-level control-plane stress test, and AXI wrapper tests, all with requirements tracking.
@@ -246,6 +250,8 @@ OpenJLS is verified in [NVC](https://www.nickg.me.uk/nvc/) at RTL and gate level
 - **Design contracts** — PSL assertions on the handshakes, checked every run.
 - **Formal** — proofs over all input sequences with SymbiYosys: top-level control invariants, the RTL assertions and module contracts, the per-sample T.87 modules against a transcription of the T.87 C code, bit and byte stream order, context forwarding, framer margin and datapath ranges. Each property also runs with an injected fault that it must catch. Scope and limits: [`Verification/Formal`](Verification/Formal/README.md).
 - **Post-synthesis** — stress test and a golden subset re-run on the gate-level netlist.
+- **Netlist equivalence** — [EQY](https://github.com/YosysHQ/eqy) proof over every input sequence that the synthesis netlist computes the same outputs as the RTL. Scope and limits: [`Verification/Equivalence`](Verification/Equivalence/README.md).
+- **Mutation** — each mutant changes one line of the RTL; the other suites must catch it, or the change must be shown not to affect an output. Method: [`Verification/Mutation`](Verification/Mutation/README.md).
 - **Hardware-in-the-loop** — full corpus and the no-reset streams encoded on a PYNQ-Z2 at depths 8–16, zero mismatches; reproducible via the [EncodeOverEthernet demo](https://github.com/isentropic-fpga/OpenJLS-Demos).
 
 **Golden-model dataset** — 5659 images: 5575 from 4×1 up to 0.5 MP, run in simulation and on hardware, plus 84 full-size originals run on hardware only:
