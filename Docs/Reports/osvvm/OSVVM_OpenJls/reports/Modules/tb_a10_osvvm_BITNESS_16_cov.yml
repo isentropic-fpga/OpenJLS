@@ -64,114 +64,114 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 5, Max: 5}
-        Count: 772
+        Count: 768
         AtLeast: 1
-        PercentCov: 77200.0000
+        PercentCov: 76800.0000
       - Name: "k=6"
         Type: "COUNT"
         Range: 
           - {Min: 6, Max: 6}
-        Count: 774
+        Count: 770
         AtLeast: 1
-        PercentCov: 77400.0000
+        PercentCov: 77000.0000
       - Name: "k=7"
         Type: "COUNT"
         Range: 
           - {Min: 7, Max: 7}
-        Count: 772
+        Count: 770
         AtLeast: 1
-        PercentCov: 77200.0000
+        PercentCov: 77000.0000
       - Name: "k=8"
         Type: "COUNT"
         Range: 
           - {Min: 8, Max: 8}
-        Count: 778
+        Count: 796
         AtLeast: 1
-        PercentCov: 77800.0000
+        PercentCov: 79600.0000
       - Name: "k=9"
         Type: "COUNT"
         Range: 
           - {Min: 9, Max: 9}
-        Count: 822
+        Count: 814
         AtLeast: 1
-        PercentCov: 82200.0000
+        PercentCov: 81400.0000
       - Name: "k=10"
         Type: "COUNT"
         Range: 
           - {Min: 10, Max: 10}
-        Count: 846
+        Count: 852
         AtLeast: 1
-        PercentCov: 84600.0000
+        PercentCov: 85200.0000
       - Name: "k=11"
         Type: "COUNT"
         Range: 
           - {Min: 11, Max: 11}
-        Count: 930
+        Count: 946
         AtLeast: 1
-        PercentCov: 93000.0000
+        PercentCov: 94600.0000
       - Name: "k=12"
         Type: "COUNT"
         Range: 
           - {Min: 12, Max: 12}
-        Count: 1106
+        Count: 1162
         AtLeast: 1
-        PercentCov: 110600.0000
+        PercentCov: 116200.0000
       - Name: "k=13"
         Type: "COUNT"
         Range: 
           - {Min: 13, Max: 13}
-        Count: 1496
+        Count: 1498
         AtLeast: 1
-        PercentCov: 149600.0000
+        PercentCov: 149800.0000
       - Name: "k=14"
         Type: "COUNT"
         Range: 
           - {Min: 14, Max: 14}
-        Count: 2280
+        Count: 2226
         AtLeast: 1
-        PercentCov: 228000.0000
+        PercentCov: 222600.0000
       - Name: "k=15"
         Type: "COUNT"
         Range: 
           - {Min: 15, Max: 15}
-        Count: 3890
+        Count: 3730
         AtLeast: 1
-        PercentCov: 389000.0000
+        PercentCov: 373000.0000
       - Name: "k=16"
         Type: "COUNT"
         Range: 
           - {Min: 16, Max: 16}
-        Count: 3616
+        Count: 3611
         AtLeast: 1
-        PercentCov: 361600.0000
+        PercentCov: 361100.0000
       - Name: "k=17"
         Type: "COUNT"
         Range: 
           - {Min: 17, Max: 17}
-        Count: 1783
+        Count: 1875
         AtLeast: 1
-        PercentCov: 178300.0000
+        PercentCov: 187500.0000
       - Name: "k=18"
         Type: "COUNT"
         Range: 
           - {Min: 18, Max: 18}
-        Count: 871
+        Count: 915
         AtLeast: 1
-        PercentCov: 87100.0000
+        PercentCov: 91500.0000
       - Name: "k=19"
         Type: "COUNT"
         Range: 
           - {Min: 19, Max: 19}
-        Count: 495
+        Count: 483
         AtLeast: 1
-        PercentCov: 49500.0000
+        PercentCov: 48300.0000
       - Name: "k=20"
         Type: "COUNT"
         Range: 
           - {Min: 20, Max: 20}
-        Count: 225
+        Count: 241
         AtLeast: 1
-        PercentCov: 22500.0000
+        PercentCov: 24100.0000
       - Name: "k=21"
         Type: "COUNT"
         Range: 
@@ -183,9 +183,9 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 22, Max: 22}
-        Count: 56
+        Count: 54
         AtLeast: 1
-        PercentCov: 5600.0000
+        PercentCov: 5400.0000
 
   - Name: "G2.MinMax node x value"
     TestCases: 
@@ -215,17 +215,17 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
-        Count: 230
+        Count: 236
         AtLeast: 1
-        PercentCov: 23000.0000
+        PercentCov: 23600.0000
       - Name: "N=127"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 127, Max: 127}
-        Count: 195
+        Count: 205
         AtLeast: 1
-        PercentCov: 19500.0000
+        PercentCov: 20500.0000
       - Name: "A=0"
         Type: "COUNT"
         Range: 
@@ -271,15 +271,15 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 64, Max: 127}
-        Count: 12144
+        Count: 12175
         AtLeast: 1
-        PercentCov: 1214400.0000
+        PercentCov: 1217500.0000
       - Name: "A MSB=2097152..4194303"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 2097152, Max: 4194303}
-        Count: 6719
+        Count: 6838
         AtLeast: 1
-        PercentCov: 671900.0000
+        PercentCov: 683800.0000
 

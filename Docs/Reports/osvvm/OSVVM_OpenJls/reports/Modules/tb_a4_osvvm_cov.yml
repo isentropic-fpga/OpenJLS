@@ -31,185 +31,185 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: -4, Max: -4}
-        Count: 6587
+        Count: 6623
         AtLeast: 1
-        PercentCov: 658700.0000
+        PercentCov: 662300.0000
       - Name: "lane=1 / level=-3"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: -3, Max: -3}
-        Count: 360
+        Count: 351
         AtLeast: 1
-        PercentCov: 36000.0000
+        PercentCov: 35100.0000
       - Name: "lane=1 / level=-2"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: -2, Max: -2}
-        Count: 87
+        Count: 99
         AtLeast: 1
-        PercentCov: 8700.0000
+        PercentCov: 9900.0000
       - Name: "lane=1 / level=-1"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: -1, Max: -1}
-        Count: 30
+        Count: 35
         AtLeast: 1
-        PercentCov: 3000.0000
+        PercentCov: 3500.0000
       - Name: "lane=1 / level=0"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 8194
+        Count: 8195
         AtLeast: 1
-        PercentCov: 819400.0000
+        PercentCov: 819500.0000
       - Name: "lane=1 / level=1"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
-        Count: 28
+        Count: 29
         AtLeast: 1
-        PercentCov: 2800.0000
+        PercentCov: 2900.0000
       - Name: "lane=1 / level=2"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 2, Max: 2}
-        Count: 90
+        Count: 85
         AtLeast: 1
-        PercentCov: 9000.0000
+        PercentCov: 8500.0000
       - Name: "lane=1 / level=3"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 3, Max: 3}
-        Count: 376
+        Count: 353
         AtLeast: 1
-        PercentCov: 37600.0000
+        PercentCov: 35300.0000
       - Name: "lane=1 / level=4"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 4, Max: 4}
-        Count: 6637
+        Count: 6619
         AtLeast: 1
-        PercentCov: 663700.0000
+        PercentCov: 661900.0000
       - Name: "lane=2 / level=-4"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: -4, Max: -4}
-        Count: 10418
+        Count: 10472
         AtLeast: 1
-        PercentCov: 1041800.0000
+        PercentCov: 1047200.0000
       - Name: "lane=2 / level=-3"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: -3, Max: -3}
-        Count: 573
+        Count: 589
         AtLeast: 1
-        PercentCov: 57300.0000
+        PercentCov: 58900.0000
       - Name: "lane=2 / level=-2"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: -2, Max: -2}
-        Count: 139
+        Count: 132
         AtLeast: 1
-        PercentCov: 13900.0000
+        PercentCov: 13200.0000
       - Name: "lane=2 / level=-1"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: -1, Max: -1}
-        Count: 47
+        Count: 48
         AtLeast: 1
-        PercentCov: 4700.0000
+        PercentCov: 4800.0000
       - Name: "lane=2 / level=0"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 0, Max: 0}
-        Count: 3
+        Count: 2
         AtLeast: 1
-        PercentCov: 300.0000
+        PercentCov: 200.0000
       - Name: "lane=2 / level=1"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 1, Max: 1}
-        Count: 43
+        Count: 48
         AtLeast: 1
-        PercentCov: 4300.0000
+        PercentCov: 4800.0000
       - Name: "lane=2 / level=2"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 2, Max: 2}
-        Count: 132
+        Count: 140
         AtLeast: 1
-        PercentCov: 13200.0000
+        PercentCov: 14000.0000
       - Name: "lane=2 / level=3"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 3, Max: 3}
-        Count: 586
+        Count: 559
         AtLeast: 1
-        PercentCov: 58600.0000
+        PercentCov: 55900.0000
       - Name: "lane=2 / level=4"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 4, Max: 4}
-        Count: 10448
+        Count: 10399
         AtLeast: 1
-        PercentCov: 1044800.0000
+        PercentCov: 1039900.0000
       - Name: "lane=3 / level=-4"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
           - {Min: -4, Max: -4}
-        Count: 6632
+        Count: 6641
         AtLeast: 1
-        PercentCov: 663200.0000
+        PercentCov: 664100.0000
       - Name: "lane=3 / level=-3"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
           - {Min: -3, Max: -3}
-        Count: 366
+        Count: 367
         AtLeast: 1
-        PercentCov: 36600.0000
+        PercentCov: 36700.0000
       - Name: "lane=3 / level=-2"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
           - {Min: -2, Max: -2}
-        Count: 90
+        Count: 87
         AtLeast: 1
-        PercentCov: 9000.0000
+        PercentCov: 8700.0000
       - Name: "lane=3 / level=-1"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
           - {Min: -1, Max: -1}
-        Count: 31
+        Count: 28
         AtLeast: 1
-        PercentCov: 3100.0000
+        PercentCov: 2800.0000
       - Name: "lane=3 / level=0"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
           - {Min: 0, Max: 0}
-        Count: 8194
+        Count: 8193
         AtLeast: 1
-        PercentCov: 819400.0000
+        PercentCov: 819300.0000
       - Name: "lane=3 / level=1"
         Type: "COUNT"
         Range: 
@@ -223,25 +223,25 @@ Models:
         Range: 
           - {Min: 3, Max: 3}
           - {Min: 2, Max: 2}
-        Count: 85
+        Count: 91
         AtLeast: 1
-        PercentCov: 8500.0000
+        PercentCov: 9100.0000
       - Name: "lane=3 / level=3"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
           - {Min: 3, Max: 3}
-        Count: 350
+        Count: 342
         AtLeast: 1
-        PercentCov: 35000.0000
+        PercentCov: 34200.0000
       - Name: "lane=3 / level=4"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
           - {Min: 4, Max: 4}
-        Count: 6613
+        Count: 6612
         AtLeast: 1
-        PercentCov: 661300.0000
+        PercentCov: 661200.0000
 
   - Name: "G3.Stim node x value"
     TestCases: 
@@ -279,25 +279,25 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: -4096, Max: -1}
-        Count: 7063
+        Count: 7107
         AtLeast: 1
-        PercentCov: 706300.0000
+        PercentCov: 710700.0000
       - Name: "D2=-4096"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: -4096, Max: -4096}
-        Count: 3
+        Count: 2
         AtLeast: 1
-        PercentCov: 300.0000
+        PercentCov: 200.0000
       - Name: "D2 MSB=-4096..-1"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: -4096, Max: -1}
-        Count: 11174
+        Count: 11239
         AtLeast: 1
-        PercentCov: 1117400.0000
+        PercentCov: 1123900.0000
       - Name: "D3=-4096"
         Type: "COUNT"
         Range: 
@@ -311,7 +311,7 @@ Models:
         Range: 
           - {Min: 3, Max: 3}
           - {Min: -4096, Max: -1}
-        Count: 7118
+        Count: 7122
         AtLeast: 1
-        PercentCov: 711800.0000
+        PercentCov: 712200.0000
 

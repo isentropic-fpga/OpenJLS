@@ -31,33 +31,33 @@ Models:
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 0, Max: 0}
-        Count: 2512
+        Count: 2442
         AtLeast: 1
-        PercentCov: 251200.0000
+        PercentCov: 244200.0000
       - Name: "ri=0 / map=1"
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 1, Max: 1}
-        Count: 2329
+        Count: 2283
         AtLeast: 1
-        PercentCov: 232900.0000
+        PercentCov: 228300.0000
       - Name: "ri=1 / map=0"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 2300
+        Count: 2320
         AtLeast: 1
-        PercentCov: 230000.0000
+        PercentCov: 232000.0000
       - Name: "ri=1 / map=1"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
-        Count: 2296
+        Count: 2363
         AtLeast: 1
-        PercentCov: 229600.0000
+        PercentCov: 236300.0000
 
   - Name: "G4.Run emZero"
     TestCases: 
@@ -85,16 +85,16 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
-        Count: 8844
+        Count: 8833
         AtLeast: 1
-        PercentCov: 884400.0000
+        PercentCov: 883300.0000
       - Name: "zero mapped error"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
-        Count: 593
+        Count: 575
         AtLeast: 1
-        PercentCov: 59300.0000
+        PercentCov: 57500.0000
 
   - Name: "G2.MinMax node x value"
     TestCases: 
@@ -124,33 +124,33 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: -256, Max: -256}
-        Count: 19
+        Count: 16
         AtLeast: 1
-        PercentCov: 1900.0000
+        PercentCov: 1600.0000
       - Name: "Errval=255"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 255, Max: 255}
-        Count: 11
+        Count: 10
         AtLeast: 1
-        PercentCov: 1100.0000
+        PercentCov: 1000.0000
       - Name: "EMErrval=0"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 0, Max: 0}
-        Count: 593
+        Count: 575
         AtLeast: 1
-        PercentCov: 59300.0000
+        PercentCov: 57500.0000
       - Name: "EMErrval=512"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 512, Max: 512}
-        Count: 9
+        Count: 4
         AtLeast: 1
-        PercentCov: 900.0000
+        PercentCov: 400.0000
 
   - Name: "G3.Stim node x value"
     TestCases: 
@@ -180,7 +180,7 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: -256, Max: -256}
-        Count: 19
+        Count: 16
         AtLeast: 1
-        PercentCov: 1900.0000
+        PercentCov: 1600.0000
 

@@ -29,37 +29,37 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
-        Count: 211
+        Count: 212
         AtLeast: 1
-        PercentCov: 21100.0000
+        PercentCov: 21200.0000
       - Name: "emitted bytes=1"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
-        Count: 1620
+        Count: 1629
         AtLeast: 1
-        PercentCov: 162000.0000
+        PercentCov: 162900.0000
       - Name: "emitted bytes=2"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
-        Count: 262
+        Count: 278
         AtLeast: 1
-        PercentCov: 26200.0000
+        PercentCov: 27800.0000
       - Name: "emitted bytes=3"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
-        Count: 308
+        Count: 284
         AtLeast: 1
-        PercentCov: 30800.0000
+        PercentCov: 28400.0000
       - Name: "emitted bytes=4"
         Type: "COUNT"
         Range: 
           - {Min: 4, Max: 4}
-        Count: 6867
+        Count: 6905
         AtLeast: 1
-        PercentCov: 686700.0000
+        PercentCov: 690500.0000
 
   - Name: "G4.Stream flushType"
     TestCases: 
@@ -87,23 +87,23 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
-        Count: 294
+        Count: 290
         AtLeast: 1
-        PercentCov: 29400.0000
+        PercentCov: 29000.0000
       - Name: "padded residue"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
-        Count: 796
+        Count: 797
         AtLeast: 1
-        PercentCov: 79600.0000
+        PercentCov: 79700.0000
       - Name: "dangling FF"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
-        Count: 24
+        Count: 27
         AtLeast: 1
-        PercentCov: 2400.0000
+        PercentCov: 2700.0000
 
   - Name: "G4.Stream data x almostFull"
     TestCases: 
@@ -133,17 +133,17 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 8981
+        Count: 9011
         AtLeast: 1
-        PercentCov: 898100.0000
+        PercentCov: 901100.0000
       - Name: "data beat / almostFull=1"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
-        Count: 76
+        Count: 85
         AtLeast: 1
-        PercentCov: 7600.0000
+        PercentCov: 8500.0000
 
   - Name: "G4.Branch stuffEvent"
     TestCases: 
@@ -171,23 +171,23 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
-        Count: 21041
+        Count: 21182
         AtLeast: 1
-        PercentCov: 2104100.0000
+        PercentCov: 2118200.0000
       - Name: "firstStuff"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
-        Count: 943
+        Count: 927
         AtLeast: 1
-        PercentCov: 94300.0000
+        PercentCov: 92700.0000
       - Name: "runStuff"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
-        Count: 7732
+        Count: 7724
         AtLeast: 1
-        PercentCov: 773200.0000
+        PercentCov: 772400.0000
 
   - Name: "G5.States resetPhase"
     TestCases: 
@@ -259,9 +259,9 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
-        Count: 5
+        Count: 3
         AtLeast: 1
-        PercentCov: 500.0000
+        PercentCov: 300.0000
 
   - Name: "G4.Stream beatHeld"
     TestCases: 
@@ -289,14 +289,14 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
-        Count: 17308
+        Count: 17730
         AtLeast: 1
-        PercentCov: 1730800.0000
+        PercentCov: 1773000.0000
       - Name: "final beat held"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
-        Count: 1655
+        Count: 1859
         AtLeast: 1
-        PercentCov: 165500.0000
+        PercentCov: 185900.0000
 

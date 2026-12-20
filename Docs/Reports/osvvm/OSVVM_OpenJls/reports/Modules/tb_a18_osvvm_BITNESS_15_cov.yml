@@ -31,17 +31,17 @@ Models:
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 0, Max: 0}
-        Count: 1000
+        Count: 999
         AtLeast: 1
-        PercentCov: 100000.0000
+        PercentCov: 99900.0000
       - Name: "RItype=0 / errSign=1"
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 1, Max: 1}
-        Count: 998
+        Count: 1055
         AtLeast: 1
-        PercentCov: 99800.0000
+        PercentCov: 105500.0000
       - Name: "RItype=0 / errSign=2"
         Type: "COUNT"
         Range: 
@@ -55,17 +55,17 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 1030
+        Count: 969
         AtLeast: 1
-        PercentCov: 103000.0000
+        PercentCov: 96900.0000
       - Name: "RItype=1 / errSign=1"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
-        Count: 976
+        Count: 981
         AtLeast: 1
-        PercentCov: 97600.0000
+        PercentCov: 98100.0000
       - Name: "RItype=1 / errSign=2"
         Type: "COUNT"
         Range: 
@@ -143,23 +143,23 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 16384, Max: 32767}
-        Count: 2027
+        Count: 2058
         AtLeast: 1
-        PercentCov: 202700.0000
+        PercentCov: 205800.0000
       - Name: "Rb MSB=16384..32767"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 16384, Max: 32767}
-        Count: 1982
+        Count: 2007
         AtLeast: 1
-        PercentCov: 198200.0000
+        PercentCov: 200700.0000
       - Name: "Ix MSB=16384..32767"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
           - {Min: 16384, Max: 32767}
-        Count: 2007
+        Count: 1970
         AtLeast: 1
-        PercentCov: 200700.0000
+        PercentCov: 197000.0000
 

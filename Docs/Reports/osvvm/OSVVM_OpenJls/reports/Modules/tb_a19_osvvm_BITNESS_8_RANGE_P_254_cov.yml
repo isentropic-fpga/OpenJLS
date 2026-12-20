@@ -33,72 +33,72 @@ Models:
           - {Min: 0, Max: 0}
           - {Min: 0, Max: 0}
           - {Min: 0, Max: 0}
-        Count: 568
+        Count: 587
         AtLeast: 1
-        PercentCov: 56800.0000
+        PercentCov: 58700.0000
       - Name: "sign=0 / wrapNeg=0 / geHalf=1"
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 0, Max: 0}
           - {Min: 1, Max: 1}
-        Count: 612
+        Count: 559
         AtLeast: 1
-        PercentCov: 61200.0000
+        PercentCov: 55900.0000
       - Name: "sign=0 / wrapNeg=1 / geHalf=0"
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 574
+        Count: 559
         AtLeast: 1
-        PercentCov: 57400.0000
+        PercentCov: 55900.0000
       - Name: "sign=0 / wrapNeg=1 / geHalf=1"
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
-        Count: 597
+        Count: 616
         AtLeast: 1
-        PercentCov: 59700.0000
+        PercentCov: 61600.0000
       - Name: "sign=1 / wrapNeg=0 / geHalf=0"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
           - {Min: 0, Max: 0}
-        Count: 894
+        Count: 901
         AtLeast: 1
-        PercentCov: 89400.0000
+        PercentCov: 90100.0000
       - Name: "sign=1 / wrapNeg=0 / geHalf=1"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
           - {Min: 1, Max: 1}
-        Count: 933
+        Count: 922
         AtLeast: 1
-        PercentCov: 93300.0000
+        PercentCov: 92200.0000
       - Name: "sign=1 / wrapNeg=1 / geHalf=0"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 929
+        Count: 961
         AtLeast: 1
-        PercentCov: 92900.0000
+        PercentCov: 96100.0000
       - Name: "sign=1 / wrapNeg=1 / geHalf=1"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
-        Count: 952
+        Count: 954
         AtLeast: 1
-        PercentCov: 95200.0000
+        PercentCov: 95400.0000
 
   - Name: "G2.MinMax node x value"
     TestCases: 
@@ -128,33 +128,33 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: -255, Max: -255}
-        Count: 16
+        Count: 14
         AtLeast: 1
-        PercentCov: 1600.0000
+        PercentCov: 1400.0000
       - Name: "Errval in=255"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 255, Max: 255}
-        Count: 8
+        Count: 14
         AtLeast: 1
-        PercentCov: 800.0000
+        PercentCov: 1400.0000
       - Name: "Errval out=-127"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: -127, Max: -127}
-        Count: 34
+        Count: 37
         AtLeast: 1
-        PercentCov: 3400.0000
+        PercentCov: 3700.0000
       - Name: "Errval out=126"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 126, Max: 126}
-        Count: 32
+        Count: 33
         AtLeast: 1
-        PercentCov: 3200.0000
+        PercentCov: 3300.0000
 
   - Name: "G3.Stim node x value"
     TestCases: 
@@ -184,23 +184,23 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: -255, Max: -255}
-        Count: 16
+        Count: 14
         AtLeast: 1
-        PercentCov: 1600.0000
+        PercentCov: 1400.0000
       - Name: "Ra MSB=128..255"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 128, Max: 255}
-        Count: 1533
+        Count: 1476
         AtLeast: 1
-        PercentCov: 153300.0000
+        PercentCov: 147600.0000
       - Name: "Rb MSB=128..255"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
           - {Min: 128, Max: 255}
-        Count: 1525
+        Count: 1506
         AtLeast: 1
-        PercentCov: 152500.0000
+        PercentCov: 150600.0000
 

@@ -31,33 +31,33 @@ Models:
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 0, Max: 0}
-        Count: 4048
+        Count: 3978
         AtLeast: 1
-        PercentCov: 404800.0000
+        PercentCov: 397800.0000
       - Name: "ri=0 / map=1"
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 1, Max: 1}
-        Count: 3867
+        Count: 3819
         AtLeast: 1
-        PercentCov: 386700.0000
+        PercentCov: 381900.0000
       - Name: "ri=1 / map=0"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 3839
+        Count: 3857
         AtLeast: 1
-        PercentCov: 383900.0000
+        PercentCov: 385700.0000
       - Name: "ri=1 / map=1"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
-        Count: 3833
+        Count: 3899
         AtLeast: 1
-        PercentCov: 383300.0000
+        PercentCov: 389900.0000
 
   - Name: "G4.Run emZero"
     TestCases: 
@@ -85,16 +85,16 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
-        Count: 14996
+        Count: 14980
         AtLeast: 1
-        PercentCov: 1499600.0000
+        PercentCov: 1498000.0000
       - Name: "zero mapped error"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
-        Count: 591
+        Count: 573
         AtLeast: 1
-        PercentCov: 59100.0000
+        PercentCov: 57300.0000
 
   - Name: "G2.MinMax node x value"
     TestCases: 
@@ -140,17 +140,17 @@ Models:
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 0, Max: 0}
-        Count: 591
+        Count: 573
         AtLeast: 1
-        PercentCov: 59100.0000
+        PercentCov: 57300.0000
       - Name: "EMErrval=2048"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 2048, Max: 2048}
-        Count: 3
+        Count: 2
         AtLeast: 1
-        PercentCov: 300.0000
+        PercentCov: 200.0000
 
   - Name: "G3.Stim node x value"
     TestCases: 

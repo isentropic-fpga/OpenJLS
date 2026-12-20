@@ -31,49 +31,49 @@ Models:
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 0, Max: 0}
-        Count: 3678
+        Count: 3727
         AtLeast: 1
-        PercentCov: 367800.0000
+        PercentCov: 372700.0000
       - Name: "sign=0 / clipping region=1"
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 1, Max: 1}
-        Count: 20269
+        Count: 20290
         AtLeast: 1
-        PercentCov: 2026900.0000
+        PercentCov: 2029000.0000
       - Name: "sign=0 / clipping region=2"
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 2, Max: 2}
-        Count: 3650
+        Count: 3660
         AtLeast: 1
-        PercentCov: 365000.0000
+        PercentCov: 366000.0000
       - Name: "sign=1 / clipping region=0"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 3650
+        Count: 3655
         AtLeast: 1
-        PercentCov: 365000.0000
+        PercentCov: 365500.0000
       - Name: "sign=1 / clipping region=1"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
-        Count: 20282
+        Count: 20261
         AtLeast: 1
-        PercentCov: 2028200.0000
+        PercentCov: 2026100.0000
       - Name: "sign=1 / clipping region=2"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 2, Max: 2}
-        Count: 3701
+        Count: 3637
         AtLeast: 1
-        PercentCov: 370100.0000
+        PercentCov: 363700.0000
 
   - Name: "G2.MinMax node x value"
     TestCases: 
@@ -103,17 +103,17 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: -511, Max: -511}
-        Count: 1020
+        Count: 1023
         AtLeast: 1
-        PercentCov: 102000.0000
+        PercentCov: 102300.0000
       - Name: "Errval=511"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 511, Max: 511}
-        Count: 1030
+        Count: 1032
         AtLeast: 1
-        PercentCov: 103000.0000
+        PercentCov: 103200.0000
 
   - Name: "G3.Stim node x value"
     TestCases: 
@@ -143,23 +143,23 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 256, Max: 511}
-        Count: 25221
+        Count: 25148
         AtLeast: 1
-        PercentCov: 2522100.0000
+        PercentCov: 2514800.0000
       - Name: "Px MSB=256..511"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 256, Max: 511}
-        Count: 25273
+        Count: 25343
         AtLeast: 1
-        PercentCov: 2527300.0000
+        PercentCov: 2534300.0000
       - Name: "C=-128"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
           - {Min: -128, Max: -128}
-        Count: 394
+        Count: 396
         AtLeast: 1
-        PercentCov: 39400.0000
+        PercentCov: 39600.0000
 

@@ -3,10 +3,10 @@ TestCase: "tb_byte_stuffer_osvvm"
 Scoreboards: 
   - Name:         "byte_stuffer SB"
     ParentName:   "OSVVM"
-    ItemCount:    15887
+    ItemCount:    16201
     ErrorCount:   0
     ItemsChecked: 0
-    ItemsPopped:  15887
+    ItemsPopped:  16201
     ItemsDropped: 0
     FifoCount:    0
   - Name:         "byte_stuffer image ends"

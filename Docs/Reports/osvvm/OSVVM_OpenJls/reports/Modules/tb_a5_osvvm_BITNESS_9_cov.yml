@@ -29,23 +29,23 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
-        Count: 1341
+        Count: 1322
         AtLeast: 1
-        PercentCov: 134100.0000
+        PercentCov: 132200.0000
       - Name: "C <= min: choose max"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
-        Count: 1405
+        Count: 1343
         AtLeast: 1
-        PercentCov: 140500.0000
+        PercentCov: 134300.0000
       - Name: "interpolate"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
-        Count: 1273
+        Count: 1354
         AtLeast: 1
-        PercentCov: 127300.0000
+        PercentCov: 135400.0000
 
   - Name: "G2.MinMax node x value"
     TestCases: 
@@ -75,17 +75,17 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 12
+        Count: 6
         AtLeast: 1
-        PercentCov: 1200.0000
+        PercentCov: 600.0000
       - Name: "Px=511"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 511, Max: 511}
-        Count: 14
+        Count: 7
         AtLeast: 1
-        PercentCov: 1400.0000
+        PercentCov: 700.0000
 
   - Name: "G3.Stim node x value"
     TestCases: 
@@ -115,23 +115,23 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 256, Max: 511}
-        Count: 2002
+        Count: 2022
         AtLeast: 1
-        PercentCov: 200200.0000
+        PercentCov: 202200.0000
       - Name: "Rb MSB=256..511"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 256, Max: 511}
-        Count: 2039
+        Count: 1977
         AtLeast: 1
-        PercentCov: 203900.0000
+        PercentCov: 197700.0000
       - Name: "Rc MSB=256..511"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
           - {Min: 256, Max: 511}
-        Count: 1967
+        Count: 1968
         AtLeast: 1
-        PercentCov: 196700.0000
+        PercentCov: 196800.0000
 

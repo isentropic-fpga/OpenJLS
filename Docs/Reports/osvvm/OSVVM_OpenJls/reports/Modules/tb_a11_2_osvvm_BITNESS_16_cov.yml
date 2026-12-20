@@ -29,30 +29,30 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
-        Count: 983
+        Count: 968
         AtLeast: 1
-        PercentCov: 98300.0000
+        PercentCov: 96800.0000
       - Name: "raw only"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
-        Count: 976
+        Count: 1008
         AtLeast: 1
-        PercentCov: 97600.0000
+        PercentCov: 100800.0000
       - Name: "Golomb only"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
-        Count: 1059
+        Count: 947
         AtLeast: 1
-        PercentCov: 105900.0000
+        PercentCov: 94700.0000
       - Name: "raw and Golomb"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
-        Count: 1773
+        Count: 1868
         AtLeast: 1
-        PercentCov: 177300.0000
+        PercentCov: 186800.0000
 
   - Name: "G2.MinMax node x value"
     TestCases: 
@@ -82,9 +82,9 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 1061
+        Count: 1045
         AtLeast: 1
-        PercentCov: 106100.0000
+        PercentCov: 104500.0000
       - Name: "ValidLen=64"
         Type: "COUNT"
         Range: 
@@ -98,9 +98,9 @@ Models:
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 0, Max: 0}
-        Count: 454
+        Count: 448
         AtLeast: 1
-        PercentCov: 45400.0000
+        PercentCov: 44800.0000
       - Name: "Unary=63"
         Type: "COUNT"
         Range: 
@@ -114,9 +114,9 @@ Models:
         Range: 
           - {Min: 3, Max: 3}
           - {Min: 0, Max: 0}
-        Count: 149
+        Count: 146
         AtLeast: 1
-        PercentCov: 14900.0000
+        PercentCov: 14600.0000
       - Name: "SuffixLen=22"
         Type: "COUNT"
         Range: 
@@ -130,9 +130,9 @@ Models:
         Range: 
           - {Min: 4, Max: 4}
           - {Min: 0, Max: 0}
-        Count: 180
+        Count: 223
         AtLeast: 1
-        PercentCov: 18000.0000
+        PercentCov: 22300.0000
       - Name: "RawLen=16"
         Type: "COUNT"
         Range: 

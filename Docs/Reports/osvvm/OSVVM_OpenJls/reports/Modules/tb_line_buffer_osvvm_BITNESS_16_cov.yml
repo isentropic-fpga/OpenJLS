@@ -31,49 +31,49 @@ Models:
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 0, Max: 0}
-        Count: 96
+        Count: 102
         AtLeast: 1
-        PercentCov: 9600.0000
+        PercentCov: 10200.0000
       - Name: "rowPos=0 / colPos=1"
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 1, Max: 1}
-        Count: 617
+        Count: 614
         AtLeast: 1
-        PercentCov: 61700.0000
+        PercentCov: 61400.0000
       - Name: "rowPos=0 / colPos=2"
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 2, Max: 2}
-        Count: 96
+        Count: 102
         AtLeast: 1
-        PercentCov: 9600.0000
+        PercentCov: 10200.0000
       - Name: "rowPos=1 / colPos=0"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 383
+        Count: 364
         AtLeast: 1
-        PercentCov: 38300.0000
+        PercentCov: 36400.0000
       - Name: "rowPos=1 / colPos=1"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
-        Count: 2989
+        Count: 2620
         AtLeast: 1
-        PercentCov: 298900.0000
+        PercentCov: 262000.0000
       - Name: "rowPos=1 / colPos=2"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 2, Max: 2}
-        Count: 383
+        Count: 364
         AtLeast: 1
-        PercentCov: 38300.0000
+        PercentCov: 36400.0000
 
   - Name: "G4.Config width x height"
     TestCases: 
@@ -103,9 +103,9 @@ Models:
         Range: 
           - {Min: 4, Max: 4}
           - {Min: 1, Max: 1}
-        Count: 4
+        Count: 5
         AtLeast: 1
-        PercentCov: 400.0000
+        PercentCov: 500.0000
       - Name: "width=4 / height=16"
         Type: "COUNT"
         Range: 

@@ -29,121 +29,121 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
-        Count: 1037
+        Count: 1033
         AtLeast: 1
-        PercentCov: 103700.0000
+        PercentCov: 103300.0000
       - Name: "k=1"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
-        Count: 968
+        Count: 1011
         AtLeast: 1
-        PercentCov: 96800.0000
+        PercentCov: 101100.0000
       - Name: "k=2"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
-        Count: 1001
+        Count: 971
         AtLeast: 1
-        PercentCov: 100100.0000
+        PercentCov: 97100.0000
       - Name: "k=3"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
-        Count: 1035
+        Count: 1002
         AtLeast: 1
-        PercentCov: 103500.0000
+        PercentCov: 100200.0000
       - Name: "k=4"
         Type: "COUNT"
         Range: 
           - {Min: 4, Max: 4}
-        Count: 1052
+        Count: 1040
         AtLeast: 1
-        PercentCov: 105200.0000
+        PercentCov: 104000.0000
       - Name: "k=5"
         Type: "COUNT"
         Range: 
           - {Min: 5, Max: 5}
-        Count: 990
+        Count: 1003
         AtLeast: 1
-        PercentCov: 99000.0000
+        PercentCov: 100300.0000
       - Name: "k=6"
         Type: "COUNT"
         Range: 
           - {Min: 6, Max: 6}
-        Count: 1038
+        Count: 1039
         AtLeast: 1
-        PercentCov: 103800.0000
+        PercentCov: 103900.0000
       - Name: "k=7"
         Type: "COUNT"
         Range: 
           - {Min: 7, Max: 7}
-        Count: 1033
+        Count: 1021
         AtLeast: 1
-        PercentCov: 103300.0000
+        PercentCov: 102100.0000
       - Name: "k=8"
         Type: "COUNT"
         Range: 
           - {Min: 8, Max: 8}
-        Count: 871
+        Count: 831
         AtLeast: 1
-        PercentCov: 87100.0000
+        PercentCov: 83100.0000
       - Name: "k=9"
         Type: "COUNT"
         Range: 
           - {Min: 9, Max: 9}
-        Count: 865
+        Count: 832
         AtLeast: 1
-        PercentCov: 86500.0000
+        PercentCov: 83200.0000
       - Name: "k=10"
         Type: "COUNT"
         Range: 
           - {Min: 10, Max: 10}
-        Count: 795
+        Count: 847
         AtLeast: 1
-        PercentCov: 79500.0000
+        PercentCov: 84700.0000
       - Name: "k=11"
         Type: "COUNT"
         Range: 
           - {Min: 11, Max: 11}
-        Count: 896
+        Count: 838
         AtLeast: 1
-        PercentCov: 89600.0000
+        PercentCov: 83800.0000
       - Name: "k=12"
         Type: "COUNT"
         Range: 
           - {Min: 12, Max: 12}
-        Count: 782
+        Count: 809
         AtLeast: 1
-        PercentCov: 78200.0000
+        PercentCov: 80900.0000
       - Name: "k=13"
         Type: "COUNT"
         Range: 
           - {Min: 13, Max: 13}
-        Count: 842
+        Count: 826
         AtLeast: 1
-        PercentCov: 84200.0000
+        PercentCov: 82600.0000
       - Name: "k=14"
         Type: "COUNT"
         Range: 
           - {Min: 14, Max: 14}
-        Count: 868
+        Count: 915
         AtLeast: 1
-        PercentCov: 86800.0000
+        PercentCov: 91500.0000
       - Name: "k=15"
         Type: "COUNT"
         Range: 
           - {Min: 15, Max: 15}
-        Count: 833
+        Count: 857
         AtLeast: 1
-        PercentCov: 83300.0000
+        PercentCov: 85700.0000
       - Name: "k=16"
         Type: "COUNT"
         Range: 
           - {Min: 16, Max: 16}
-        Count: 822
+        Count: 853
         AtLeast: 1
-        PercentCov: 82200.0000
+        PercentCov: 85300.0000
 
   - Name: "G4.Run Run interruption J table"
     TestCases: 
@@ -171,226 +171,226 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
-        Count: 257
+        Count: 234
         AtLeast: 1
-        PercentCov: 25700.0000
+        PercentCov: 23400.0000
       - Name: "RUNindex=1 J=0"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
-        Count: 269
+        Count: 244
         AtLeast: 1
-        PercentCov: 26900.0000
+        PercentCov: 24400.0000
       - Name: "RUNindex=2 J=0"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
-        Count: 254
+        Count: 229
         AtLeast: 1
-        PercentCov: 25400.0000
+        PercentCov: 22900.0000
       - Name: "RUNindex=3 J=0"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
-        Count: 228
+        Count: 220
         AtLeast: 1
-        PercentCov: 22800.0000
+        PercentCov: 22000.0000
       - Name: "RUNindex=4 J=1"
         Type: "COUNT"
         Range: 
           - {Min: 4, Max: 4}
-        Count: 268
+        Count: 241
         AtLeast: 1
-        PercentCov: 26800.0000
+        PercentCov: 24100.0000
       - Name: "RUNindex=5 J=1"
         Type: "COUNT"
         Range: 
           - {Min: 5, Max: 5}
-        Count: 248
+        Count: 256
         AtLeast: 1
-        PercentCov: 24800.0000
+        PercentCov: 25600.0000
       - Name: "RUNindex=6 J=1"
         Type: "COUNT"
         Range: 
           - {Min: 6, Max: 6}
-        Count: 244
+        Count: 267
         AtLeast: 1
-        PercentCov: 24400.0000
+        PercentCov: 26700.0000
       - Name: "RUNindex=7 J=1"
         Type: "COUNT"
         Range: 
           - {Min: 7, Max: 7}
-        Count: 245
+        Count: 264
         AtLeast: 1
-        PercentCov: 24500.0000
+        PercentCov: 26400.0000
       - Name: "RUNindex=8 J=2"
         Type: "COUNT"
         Range: 
           - {Min: 8, Max: 8}
-        Count: 242
+        Count: 241
         AtLeast: 1
-        PercentCov: 24200.0000
+        PercentCov: 24100.0000
       - Name: "RUNindex=9 J=2"
         Type: "COUNT"
         Range: 
           - {Min: 9, Max: 9}
-        Count: 250
+        Count: 219
         AtLeast: 1
-        PercentCov: 25000.0000
+        PercentCov: 21900.0000
       - Name: "RUNindex=10 J=2"
         Type: "COUNT"
         Range: 
           - {Min: 10, Max: 10}
-        Count: 269
+        Count: 237
         AtLeast: 1
-        PercentCov: 26900.0000
+        PercentCov: 23700.0000
       - Name: "RUNindex=11 J=2"
         Type: "COUNT"
         Range: 
           - {Min: 11, Max: 11}
-        Count: 246
+        Count: 251
         AtLeast: 1
-        PercentCov: 24600.0000
+        PercentCov: 25100.0000
       - Name: "RUNindex=12 J=3"
         Type: "COUNT"
         Range: 
           - {Min: 12, Max: 12}
-        Count: 255
+        Count: 254
         AtLeast: 1
-        PercentCov: 25500.0000
+        PercentCov: 25400.0000
       - Name: "RUNindex=13 J=3"
         Type: "COUNT"
         Range: 
           - {Min: 13, Max: 13}
-        Count: 255
+        Count: 245
         AtLeast: 1
-        PercentCov: 25500.0000
+        PercentCov: 24500.0000
       - Name: "RUNindex=14 J=3"
         Type: "COUNT"
         Range: 
           - {Min: 14, Max: 14}
-        Count: 238
+        Count: 267
         AtLeast: 1
-        PercentCov: 23800.0000
+        PercentCov: 26700.0000
       - Name: "RUNindex=15 J=3"
         Type: "COUNT"
         Range: 
           - {Min: 15, Max: 15}
-        Count: 224
+        Count: 252
         AtLeast: 1
-        PercentCov: 22400.0000
+        PercentCov: 25200.0000
       - Name: "RUNindex=16 J=4"
         Type: "COUNT"
         Range: 
           - {Min: 16, Max: 16}
-        Count: 245
+        Count: 236
         AtLeast: 1
-        PercentCov: 24500.0000
+        PercentCov: 23600.0000
       - Name: "RUNindex=17 J=4"
         Type: "COUNT"
         Range: 
           - {Min: 17, Max: 17}
-        Count: 227
+        Count: 234
         AtLeast: 1
-        PercentCov: 22700.0000
+        PercentCov: 23400.0000
       - Name: "RUNindex=18 J=5"
         Type: "COUNT"
         Range: 
           - {Min: 18, Max: 18}
-        Count: 256
+        Count: 242
         AtLeast: 1
-        PercentCov: 25600.0000
+        PercentCov: 24200.0000
       - Name: "RUNindex=19 J=5"
         Type: "COUNT"
         Range: 
           - {Min: 19, Max: 19}
-        Count: 246
+        Count: 259
         AtLeast: 1
-        PercentCov: 24600.0000
+        PercentCov: 25900.0000
       - Name: "RUNindex=20 J=6"
         Type: "COUNT"
         Range: 
           - {Min: 20, Max: 20}
-        Count: 232
+        Count: 250
         AtLeast: 1
-        PercentCov: 23200.0000
+        PercentCov: 25000.0000
       - Name: "RUNindex=21 J=6"
         Type: "COUNT"
         Range: 
           - {Min: 21, Max: 21}
-        Count: 254
+        Count: 231
         AtLeast: 1
-        PercentCov: 25400.0000
+        PercentCov: 23100.0000
       - Name: "RUNindex=22 J=7"
         Type: "COUNT"
         Range: 
           - {Min: 22, Max: 22}
-        Count: 243
+        Count: 239
         AtLeast: 1
-        PercentCov: 24300.0000
+        PercentCov: 23900.0000
       - Name: "RUNindex=23 J=7"
         Type: "COUNT"
         Range: 
           - {Min: 23, Max: 23}
-        Count: 245
+        Count: 273
         AtLeast: 1
-        PercentCov: 24500.0000
+        PercentCov: 27300.0000
       - Name: "RUNindex=24 J=8"
         Type: "COUNT"
         Range: 
           - {Min: 24, Max: 24}
-        Count: 245
+        Count: 242
         AtLeast: 1
-        PercentCov: 24500.0000
+        PercentCov: 24200.0000
       - Name: "RUNindex=25 J=9"
         Type: "COUNT"
         Range: 
           - {Min: 25, Max: 25}
-        Count: 224
+        Count: 253
         AtLeast: 1
-        PercentCov: 22400.0000
+        PercentCov: 25300.0000
       - Name: "RUNindex=26 J=10"
         Type: "COUNT"
         Range: 
           - {Min: 26, Max: 26}
-        Count: 276
+        Count: 233
         AtLeast: 1
-        PercentCov: 27600.0000
+        PercentCov: 23300.0000
       - Name: "RUNindex=27 J=11"
         Type: "COUNT"
         Range: 
           - {Min: 27, Max: 27}
-        Count: 254
+        Count: 251
         AtLeast: 1
-        PercentCov: 25400.0000
+        PercentCov: 25100.0000
       - Name: "RUNindex=28 J=12"
         Type: "COUNT"
         Range: 
           - {Min: 28, Max: 28}
-        Count: 248
+        Count: 225
         AtLeast: 1
-        PercentCov: 24800.0000
+        PercentCov: 22500.0000
       - Name: "RUNindex=29 J=13"
         Type: "COUNT"
         Range: 
           - {Min: 29, Max: 29}
-        Count: 238
+        Count: 251
         AtLeast: 1
-        PercentCov: 23800.0000
+        PercentCov: 25100.0000
       - Name: "RUNindex=30 J=14"
         Type: "COUNT"
         Range: 
           - {Min: 30, Max: 30}
-        Count: 215
+        Count: 223
         AtLeast: 1
-        PercentCov: 21500.0000
+        PercentCov: 22300.0000
       - Name: "RUNindex=31 J=15"
         Type: "COUNT"
         Range: 
           - {Min: 31, Max: 31}
-        Count: 255
+        Count: 266
         AtLeast: 1
-        PercentCov: 25500.0000
+        PercentCov: 26600.0000
 
   - Name: "G4.Coding riMode x escape"
     TestCases: 
@@ -420,33 +420,33 @@ Models:
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 0, Max: 0}
-        Count: 4936
+        Count: 4999
         AtLeast: 1
-        PercentCov: 493600.0000
+        PercentCov: 499900.0000
       - Name: "riMode=0 / escape=1"
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 1, Max: 1}
-        Count: 2897
+        Count: 2900
         AtLeast: 1
-        PercentCov: 289700.0000
+        PercentCov: 290000.0000
       - Name: "riMode=1 / escape=0"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 4777
+        Count: 4744
         AtLeast: 1
-        PercentCov: 477700.0000
+        PercentCov: 474400.0000
       - Name: "riMode=1 / escape=1"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
-        Count: 3118
+        Count: 3085
         AtLeast: 1
-        PercentCov: 311800.0000
+        PercentCov: 308500.0000
 
   - Name: "G2.MinMax node x value"
     TestCases: 
@@ -476,49 +476,49 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 1090
+        Count: 1092
         AtLeast: 1
-        PercentCov: 109000.0000
+        PercentCov: 109200.0000
       - Name: "MErrval=4095"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 4095, Max: 4095}
-        Count: 1094
+        Count: 1097
         AtLeast: 1
-        PercentCov: 109400.0000
+        PercentCov: 109700.0000
       - Name: "Unary=0"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 0, Max: 0}
-        Count: 5632
+        Count: 5725
         AtLeast: 1
-        PercentCov: 563200.0000
+        PercentCov: 572500.0000
       - Name: "Unary=29"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 29, Max: 29}
-        Count: 2897
+        Count: 2900
         AtLeast: 1
-        PercentCov: 289700.0000
+        PercentCov: 290000.0000
       - Name: "SuffixLen=0"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
           - {Min: 0, Max: 0}
-        Count: 133
+        Count: 130
         AtLeast: 1
-        PercentCov: 13300.0000
+        PercentCov: 13000.0000
       - Name: "SuffixLen=16"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
           - {Min: 16, Max: 16}
-        Count: 822
+        Count: 853
         AtLeast: 1
-        PercentCov: 82200.0000
+        PercentCov: 85300.0000
 
   - Name: "G3.Stim node x value"
     TestCases: 
@@ -548,15 +548,15 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 2048, Max: 4095}
-        Count: 7318
+        Count: 7393
         AtLeast: 1
-        PercentCov: 731800.0000
+        PercentCov: 739300.0000
       - Name: "RUNindex MSB=16..31"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 16, Max: 31}
-        Count: 7894
+        Count: 7892
         AtLeast: 1
-        PercentCov: 789400.0000
+        PercentCov: 789200.0000
 

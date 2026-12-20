@@ -29,30 +29,30 @@ Models:
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
-        Count: 1235
+        Count: 1231
         AtLeast: 1
-        PercentCov: 123500.0000
+        PercentCov: 123100.0000
       - Name: "negative frequent"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
-        Count: 35787
+        Count: 35689
         AtLeast: 1
-        PercentCov: 3578700.0000
+        PercentCov: 3568900.0000
       - Name: "negative nonzero k"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
-        Count: 33539
+        Count: 33593
         AtLeast: 1
-        PercentCov: 3353900.0000
+        PercentCov: 3359300.0000
       - Name: "unmapped"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
-        Count: 137126
+        Count: 137174
         AtLeast: 1
-        PercentCov: 13712600.0000
+        PercentCov: 13717400.0000
 
   - Name: "G2.MinMax node x value"
     TestCases: 
@@ -82,25 +82,25 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 7672
+        Count: 7715
         AtLeast: 1
-        PercentCov: 767200.0000
+        PercentCov: 771500.0000
       - Name: "k=31"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 31, Max: 31}
-        Count: 6368
+        Count: 6377
         AtLeast: 1
-        PercentCov: 636800.0000
+        PercentCov: 637700.0000
       - Name: "Errval=-8192"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: -8192, Max: -8192}
-        Count: 1
+        Count: 2
         AtLeast: 1
-        PercentCov: 100.0000
+        PercentCov: 200.0000
       - Name: "Errval=8191"
         Type: "COUNT"
         Range: 
@@ -114,33 +114,33 @@ Models:
         Range: 
           - {Min: 3, Max: 3}
           - {Min: 0, Max: 0}
-        Count: 6201
+        Count: 6200
         AtLeast: 1
-        PercentCov: 620100.0000
+        PercentCov: 620000.0000
       - Name: "Nn=127"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
           - {Min: 127, Max: 127}
-        Count: 64
+        Count: 70
         AtLeast: 1
-        PercentCov: 6400.0000
+        PercentCov: 7000.0000
       - Name: "N=0"
         Type: "COUNT"
         Range: 
           - {Min: 4, Max: 4}
           - {Min: 0, Max: 0}
-        Count: 58
+        Count: 50
         AtLeast: 1
-        PercentCov: 5800.0000
+        PercentCov: 5000.0000
       - Name: "N=127"
         Type: "COUNT"
         Range: 
           - {Min: 4, Max: 4}
           - {Min: 127, Max: 127}
-        Count: 66
+        Count: 50
         AtLeast: 1
-        PercentCov: 6600.0000
+        PercentCov: 5000.0000
 
   - Name: "G3.Stim node x value"
     TestCases: 
@@ -170,23 +170,23 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: -8192, Max: -8192}
-        Count: 1
+        Count: 2
         AtLeast: 1
-        PercentCov: 100.0000
+        PercentCov: 200.0000
       - Name: "Nn MSB=64..127"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 64, Max: 127}
-        Count: 4027
+        Count: 3914
         AtLeast: 1
-        PercentCov: 402700.0000
+        PercentCov: 391400.0000
       - Name: "N MSB=64..127"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
           - {Min: 64, Max: 127}
-        Count: 10107
+        Count: 10153
         AtLeast: 1
-        PercentCov: 1010700.0000
+        PercentCov: 1015300.0000
 

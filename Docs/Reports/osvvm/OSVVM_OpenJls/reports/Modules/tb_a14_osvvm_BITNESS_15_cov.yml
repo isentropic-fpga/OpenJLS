@@ -31,33 +31,33 @@ Models:
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 0, Max: 0}
-        Count: 740
+        Count: 767
         AtLeast: 1
-        PercentCov: 74000.0000
+        PercentCov: 76700.0000
       - Name: "runHit=0 / eol=1"
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 1, Max: 1}
-        Count: 779
+        Count: 722
         AtLeast: 1
-        PercentCov: 77900.0000
+        PercentCov: 72200.0000
       - Name: "runHit=1 / eol=0"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 731
+        Count: 739
         AtLeast: 1
-        PercentCov: 73100.0000
+        PercentCov: 73900.0000
       - Name: "runHit=1 / eol=1"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
-        Count: 757
+        Count: 779
         AtLeast: 1
-        PercentCov: 75700.0000
+        PercentCov: 77900.0000
 
   - Name: "G2.MinMax node x value"
     TestCases: 
@@ -159,23 +159,23 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 16384, Max: 32767}
-        Count: 1507
+        Count: 1464
         AtLeast: 1
-        PercentCov: 150700.0000
+        PercentCov: 146400.0000
       - Name: "Ix MSB=16384..32767"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 16384, Max: 32767}
-        Count: 1497
+        Count: 1495
         AtLeast: 1
-        PercentCov: 149700.0000
+        PercentCov: 149500.0000
       - Name: "RUNcnt MSB=32768..65535"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
           - {Min: 32768, Max: 65535}
-        Count: 1467
+        Count: 1485
         AtLeast: 1
-        PercentCov: 146700.0000
+        PercentCov: 148500.0000
 

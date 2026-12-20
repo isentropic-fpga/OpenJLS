@@ -2,7 +2,7 @@
   TestCases: 
   - TestName: "tb_jls_framer_osvvm"
     Status: PASSED
-    Results: {Goal: 18000, Passed: 20077, Errors: 0, Checked: 20077, AlertCount: {Failure: 0, Error: 0, Warning: 0}, DisabledAlertCount: {Failure: 0, Error: 0, Warning: 0}}
+    Results: {Goal: 18000, Passed: 20055, Errors: 0, Checked: 20055, AlertCount: {Failure: 0, Error: 0, Warning: 0}, DisabledAlertCount: {Failure: 0, Error: 0, Warning: 0}}
 - Requirement: "OJLS.FramerBackpressure"
   TestCases: 
   - TestName: "tb_jls_framer_osvvm"

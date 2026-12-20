@@ -31,41 +31,41 @@ Models:
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 0, Max: 0}
-        Count: 998
+        Count: 997
         AtLeast: 1
-        PercentCov: 99800.0000
+        PercentCov: 99700.0000
       - Name: "RItype=0 / errSign=1"
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 1, Max: 1}
-        Count: 996
+        Count: 1054
         AtLeast: 1
-        PercentCov: 99600.0000
+        PercentCov: 105400.0000
       - Name: "RItype=0 / errSign=2"
         Type: "COUNT"
         Range: 
           - {Min: 0, Max: 0}
           - {Min: 2, Max: 2}
-        Count: 5
+        Count: 4
         AtLeast: 1
-        PercentCov: 500.0000
+        PercentCov: 400.0000
       - Name: "RItype=1 / errSign=0"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 0, Max: 0}
-        Count: 1026
+        Count: 967
         AtLeast: 1
-        PercentCov: 102600.0000
+        PercentCov: 96700.0000
       - Name: "RItype=1 / errSign=1"
         Type: "COUNT"
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 1, Max: 1}
-        Count: 974
+        Count: 977
         AtLeast: 1
-        PercentCov: 97400.0000
+        PercentCov: 97700.0000
       - Name: "RItype=1 / errSign=2"
         Type: "COUNT"
         Range: 
@@ -143,23 +143,23 @@ Models:
         Range: 
           - {Min: 1, Max: 1}
           - {Min: 256, Max: 511}
-        Count: 2027
+        Count: 2058
         AtLeast: 1
-        PercentCov: 202700.0000
+        PercentCov: 205800.0000
       - Name: "Rb MSB=256..511"
         Type: "COUNT"
         Range: 
           - {Min: 2, Max: 2}
           - {Min: 256, Max: 511}
-        Count: 1982
+        Count: 2007
         AtLeast: 1
-        PercentCov: 198200.0000
+        PercentCov: 200700.0000
       - Name: "Ix MSB=256..511"
         Type: "COUNT"
         Range: 
           - {Min: 3, Max: 3}
           - {Min: 256, Max: 511}
-        Count: 2007
+        Count: 1970
         AtLeast: 1
-        PercentCov: 200700.0000
+        PercentCov: 197000.0000
 
