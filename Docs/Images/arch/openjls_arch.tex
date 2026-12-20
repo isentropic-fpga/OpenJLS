@@ -4,363 +4,316 @@
 % This file is part of OpenJLS. Available under GPLv3 or a
 % commercial license. See LICENSE and README for details.
 %
-% OpenJLS architecture figure. screentone.py derives the screentone variant from the
-% "% role=regular" and "% role=run" tags on the mode boxes.
-\documentclass[tikz, border=8bp]{standalone}
+% OpenJLS architecture figure, sized for one landscape A4 page (274 x 175 mm, 7 pt labels).
+% screentone.py reads the "% role=" tags. Labels come before wires: it gives them a white background.
+\documentclass[tikz, border=2bp]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+% The 8 pt cut is narrower than the 7 pt one
+\DeclareFontFamily{T1}{lmfig}{}
+\DeclareFontShape{T1}{lmfig}{m}{n}{<-> ec-lmr8}{}
+\DeclareFontShape{T1}{lmfig}{m}{sc}{<-> ec-lmcsc10}{}
+\renewcommand{\rmdefault}{lmfig}
 \usetikzlibrary{patterns.meta}
 \usetikzlibrary{arrows.meta}
 \frenchspacing
-\newcommand{\lw}{1}
 \newcommand{\fs}[2]{\fontsize{#1bp}{#2bp}\selectfont}
 \newcommand{\prm}{\ensuremath{'}}
 \tikzset{
-  lbl/.style={inner sep=0pt, text=black},
-  shp/.style={},
-  wire/.style={line cap=butt, line join=miter},
-  wire tip/.tip={Stealth[length=5bp 1.6, width=3bp 1.6]},
-  reg/.style={draw=black, preaction={fill=white}, pattern={Lines[angle=45, distance=2.6bp, line width=0.5bp]}},
-  ctxwire/.style={wire, dash pattern=on 4bp off 2bp},
-  modelbl/.style={font=\fs{14}{16.4}\scshape},
+  lbl/.style={inner sep=0pt, text=black, align=center, font=\fs{7}{7.8}},
+  blktext/.style={lbl, fill=none, inner sep=0pt},
+  onwire/.style={lbl, fill=white, inner xsep=2bp},
+  hdr/.style={lbl, font=\fs{9.5}{10.5}},
+  modelbl/.style={lbl, anchor=south west, font=\fs{8}{9}\scshape},
+  frame/.style={line width=1.1bp, draw=black},
+  blk/.style={line width=0.6bp, draw=black, fill=white},
+  wire tip/.tip={Stealth[length=3.6bp 1.2, width=2.6bp 1.2]},
+  w/.style={line width=0.6bp, line join=miter, -{wire tip}},
+  c/.style={w, dash pattern=on 2.4bp off 1.2bp},
+  reg/.style={line width=0.6bp, rounded corners=1.5bp, draw=black, preaction={fill=white},
+              pattern={Lines[angle=45, distance=1.7bp, line width=0.35bp]}},
+  bus tip/.tip={Triangle[fill=white, length=4bp, width=5.6bp, line width=0.6bp]},
 }
-\newcommand{\busW}{5bp}\newcommand{\busI}{3bp}
-\tikzset{bus tip/.tip={Triangle[open, length=7bp, width=10bp, line width=1bp]}}
+\newcommand{\busW}{3bp}\newcommand{\busI}{1.8bp}
 % bus net: #1 plain segments, #2 comma list of {segments} that end in a tip
 \newcommand{\busnet}[2]{%
   \draw[line width=\busW, line join=miter] #1;
   \foreach \s in {#2} {\draw[line width=\busW, line join=miter, -{bus tip}] \s;}
   \draw[white, line width=\busI, line join=miter] #1;
-  \foreach \s in {#2} {\draw[white, line width=\busI, line join=miter, shorten >=7bp] \s;}}
+  \foreach \s in {#2} {\draw[white, line width=\busI, line join=miter, shorten >=4bp] \s;}}
 \newcommand{\ctxbusnet}[2]{%
-  \draw[line width=\busW, line join=miter, dash pattern=on 4bp off 2bp] #1;
-  \foreach \s in {#2} {\draw[line width=\busW, line join=miter, dash pattern=on 4bp off 2bp, -{bus tip}] \s;}
+  \draw[line width=\busW, line join=miter, dash pattern=on 2.4bp off 1.2bp] #1;
+  \foreach \s in {#2} {\draw[line width=\busW, line join=miter, dash pattern=on 2.4bp off 1.2bp, -{bus tip}] \s;}
   \draw[white, line width=\busI, line join=miter] #1;
-  \foreach \s in {#2} {\draw[white, line width=\busI, line join=miter, shorten >=7bp] \s;}}
+  \foreach \s in {#2} {\draw[white, line width=\busI, line join=miter, shorten >=4bp] \s;}}
+% block: centre x, centre y, width, height, text
+\newcommand{\blk}[5]{\path[blk] (#1-#3/2,#2-#4/2) rectangle (#1+#3/2,#2+#4/2); \node[blktext] at (#1,#2) {#5};}
+% label: anchor, x, y, text
+\newcommand{\txt}[4]{\node[lbl, anchor=#1] at (#2,#3) {#4};}
+% register bar: x0, y0, x1, y1
+\newcommand{\rg}[4]{\path[reg] (#1,#2) rectangle (#3,#4);}
+\newcommand{\dotat}[2]{\fill (#1,#2) circle[radius=1.5bp];}
 \begin{document}
 \begin{tikzpicture}[x=1bp, y=-1bp]
-\path[shp, line width=2bp*\lw, fill=none, draw=black] (679,100) rectangle (1180,444); % role=regular
-\node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (948,102) {Prediction};
-\node[lbl, anchor=south west, modelbl] at (493,96) {Regular Mode};
-\node[lbl, anchor=south west, modelbl] at (493,537) {Run Mode};
-\path[shp, line width=2bp*\lw, fill=none, draw=black] (493,100) rectangle (671,285); % role=regular
-\node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (589,102) {Context index Q};
-\path[shp, line width=2bp*\lw, fill=none, draw=black] (1220,292) rectangle (1346,444); % role=regular
-\node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (1283,294) {Update variables};
-\path[shp, line width=2bp*\lw, fill=none, draw=black] (283,400) rectangle (415,534);
-\node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (349,402) {Gradient computation\\and quantization};
-\path[shp, line width=2bp*\lw, fill=none, draw=black] (1776,436) rectangle (2067,570);
-\node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (1919,438) {Byte stuffer};
-\path[shp, line width=2bp*\lw, fill=none, draw=black] (1220,741) rectangle (1346,893); % role=run
-\node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (1283,743) {Update variables};
-\path[shp, line width=2bp*\lw, fill=none, draw=black] (493,742) rectangle (671,893); % role=run
-\node[lbl, anchor=north west, align=left, font=\fs{12}{14.04}] at (497,744) {Run scanning};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (584,778) rectangle (652,859);
-\node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (618,780) {Encode\\run FSM};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (369,480) rectangle (408,518);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (389,499) {A.4};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (523,168) rectangle (562,207);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (542,187) {A.4.1};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (604,168) rectangle (643,207);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (623,187) {A.4.2};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (689,125) rectangle (728,163);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (709,144) {A.5};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (942,201) rectangle (1000,233);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (971,217) {A.6 + A.7\\C};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1018,201) rectangle (1057,233);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1037,217) {A.9};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (942,277) rectangle (1000,309);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (971,293) {A.6 + A.7\\P};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1018,277) rectangle (1057,309);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1037,293) {A.9};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1431,166) rectangle (1470,205);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1450,186) {A.11};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1238,330) rectangle (1277,369);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1258,349) {A.12};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1290,330) rectangle (1329,369);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1310,349) {A.13};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (517,584) rectangle (556,622);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (537,603) {A.17};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (579,584) rectangle (618,622);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (599,603) {A.18};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (517,660) rectangle (556,698);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (537,679) {A.20.1};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (794,584) rectangle (833,622);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (813,603) {A.19};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1417,584) rectangle (1456,622);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1436,603) {A.21};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1465,584) rectangle (1504,622);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1484,603) {A.22};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (513,790) rectangle (552,828);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (532,809) {A.14};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1263,790) rectangle (1302,828);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1283,809) {A.23};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (312,457) rectangle (351,495);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (331,476) {A.1};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (369,435) rectangle (408,473);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (389,454) {A.3};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1238,169) rectangle (1277,207);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1257,188) {A.10};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1262,584) rectangle (1301,622);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1281,603) {A.20.2};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (187,580) rectangle (235,627);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (211,603) {Line\\buffer};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (780,950) rectangle (890,1037);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (835,994) {Context memory\\A, B, C, N, Nn};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1597,468) rectangle (1645,506);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1621,487) {Golomb\\encoder};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1709,484) rectangle (1758,522);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1733,503) {Bit\\packer};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1799,484) rectangle (1876,522);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1837,503) {Accumulator};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1909,484) rectangle (1957,522);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1933,503) {Buffer};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1995,484) rectangle (2043,522);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (2019,503) {Stuffer};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (2076,483) rectangle (2124,521);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (2100,502) {JLS\\Framer};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (982,945) -- (1010,952) -- (1010,1001) -- (982,1008) -- cycle;
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (996,976) {Mux};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (642,969) -- (671,975) -- (671,1021) -- (642,1027) -- cycle;
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (656,998) {Mux};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1097,378) -- (1097,365) arc[start angle=180, end angle=0, x radius=20, y radius=-13] -- (1137,378) -- cycle;
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (436,444) {Mode};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (436,490) {Q1..3};
-\node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (360,558) {Ix};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (144,530) rectangle (183,560);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (164,545) {A.8.1};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (787,201) rectangle (829,249);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (808,225) {A.6\\clip\\errors};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (788,347) rectangle (827,385);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (808,366) {Q\\match};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (787,125) rectangle (829,173);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (808,149) {A.6\\clip\\bounds};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (942,353) rectangle (1000,385);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (971,369) {A.6 + A.7\\M};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1018,353) rectangle (1057,385);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1037,369) {A.9};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (971,406) {S5 C[Q] - 1};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1103,253) -- (1131,262) -- (1131,324) -- (1103,333) -- cycle;
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1117,293) {Mux};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1092,1086) {A\prm{}, B\prm{}, C\prm{}, N\prm{}};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1092,1066) {A\prm{}, N\prm{}, Nn\prm{}};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (2191,515) {iReady};
-\path[shp, line width=2bp*\lw, fill=none, draw=black] (420,1108) rectangle (634,1165);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (520,1136) {Flow control};
-\node[lbl, anchor=east, align=right, font=\fs{12}{14.04}] at (66,700) {oReady};
-\node[lbl, anchor=center, align=right, font=\fs{12}{14.04}] at (423,1074) {Stages CE};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1739,601) {oAlmostFull};
-\path[shp, line width=1bp*\lw, fill=black, draw=none] (2145,502) ellipse[x radius=3.35, y radius=3.35];
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1755,1161) {oValid, iReady, oLast};
-\node[lbl, anchor=center, align=left, font=\fs{12}{14.04}] at (1053,1015) {S5 Mode};
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (68,474) -- (116,474);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (125,474) -- (210,474) -- (210,580);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (69,513) -- (116,513);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (164,560) -- (164,580) -- (187,580);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (87,584) -- (114,584);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (127,584) -- (145,584) -- (145,603) -- (187,603);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (87,627) -- (116,627);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (127,627) -- (187,627);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (408,454) -- (456,454);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (996,1026) -- (996,1004);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (656,948) -- (656,972);
-\draw[ctxwire, draw=black, line width=1bp*\lw, -{wire tip}] (971,246) -- (971,233);
-\draw[ctxwire, draw=black, line width=1bp*\lw, -{wire tip}] (971,322) -- (971,309);
-\draw[ctxwire, draw=black, line width=1bp*\lw, -{wire tip}] (1309,384) -- (1309,369);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (164,513) -- (164,530);
-\draw[ctxwire, draw=black, line width=1bp*\lw, -{wire tip}] (971,398) -- (971,385);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1158,211) {Use\\BRAM};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1144,130) -- (1172,136) -- (1172,174) -- (1144,180) -- cycle;
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1158,155) {Mux};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (971,178) {S4 BRAM C[Q]};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (1018,125) rectangle (1057,157);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1037,141) {A.9};
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (942,125) rectangle (1000,157);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (971,141) {A.6 + A.7\\D};
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (1172,155) -- (1187,155);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (1057,217) -- (1090,217) -- (1090,274) -- (1103,274);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (1057,293) -- (1103,293);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (1057,369) -- (1079,369) -- (1079,312) -- (1103,312);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (833,603) -- (890,603);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (900,603) -- (1187,603);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (1117,352) -- (1117,328);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (808,385) -- (808,436) -- (890,436);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (900,436) -- (1107,436) -- (1107,378);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (2170,515) -- (2134,515);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (135,474) -- (135,1130) -- (420,1130);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (420,1155) -- (90,1155) -- (90,700) -- (70,700);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (460,1108) -- (460,1040);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (1933,570) -- (1933,610) -- (1680,610) -- (1680,1116) -- (634,1116);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (1024,1015) -- (1004,1015) -- (1004,1002);
-\path[shp, line width=1bp*\lw, reg, rounded corners=2.87bp] (116,408) rectangle (125,683);
-\path[shp, line width=1bp*\lw, reg, rounded corners=2.87bp] (456,63) rectangle (465,1040);
-\path[shp, line width=1bp*\lw, reg, rounded corners=2.87bp] (770,63) rectangle (780,928);
-\path[shp, line width=1bp*\lw, reg, rounded corners=2.87bp] (770,950) rectangle (780,1037);
-\path[shp, line width=1bp*\lw, reg, rounded corners=2.87bp] (890,63) rectangle (900,928);
-\path[shp, line width=1bp*\lw, reg, rounded corners=2.87bp] (890,950) rectangle (900,1037);
-\path[shp, line width=1bp*\lw, reg, rounded corners=2.87bp] (1187,67) rectangle (1196,1043);
-\path[shp, line width=1bp*\lw, reg, rounded corners=2.87bp] (1384,67) rectangle (1393,1046);
-\path[shp, line width=1bp*\lw, reg, rounded corners=2.87bp] (1565,67) rectangle (1575,1046);
-\path[shp, line width=1bp*\lw, reg, rounded corners=2.87bp] (234,580) rectangle (244,628);
-\path[shp, line width=1bp*\lw, reg, rounded corners=2.87bp] (642,831) rectangle (651,860);
-\path[shp, line width=1bp*\lw, reg, rounded corners=2.87bp] (1667,469) rectangle (1677,546);
-\path[shp, line width=1bp*\lw, reg, rounded corners=2.87bp] (1758,484) rectangle (1767,522);
-\path[shp, line width=1bp*\lw, reg, rounded corners=2.87bp] (1789,484) rectangle (1799,522);
-\path[shp, line width=1bp*\lw, reg, rounded corners=2.87bp] (1876,484) rectangle (1885,522);
-\path[shp, line width=1bp*\lw, reg, rounded corners=2.87bp] (1957,484) rectangle (1966,522);
-\path[shp, line width=1bp*\lw, reg, rounded corners=2.87bp] (1985,484) rectangle (1995,522);
-\path[shp, line width=1bp*\lw, reg, rounded corners=2.87bp] (2044,484) rectangle (2053,522);
-\path[shp, line width=1bp*\lw, reg, rounded corners=2.87bp] (2124,483) rectangle (2134,521);
-\path[shp, line width=1bp*\lw, fill=black, draw=none] (135,474) ellipse[x radius=3.35, y radius=3.35];
-\path[shp, line width=1bp*\lw, fill=black, draw=none] (164,513) ellipse[x radius=3.35, y radius=3.35];
-\node[lbl, anchor=center, align=center, font=\fs{22}{25.74}] at (67,42) {Input stage};
-\node[lbl, anchor=center, align=center, font=\fs{22}{25.74}] at (1919,42) {Output\\stages};
-\node[lbl, anchor=center, align=center, font=\fs{20}{23.4}] at (359,42) {Stage 1};
-\node[lbl, anchor=center, align=center, font=\fs{20}{23.4}] at (612,41) {Stage 2};
-\node[lbl, anchor=center, align=center, font=\fs{20}{23.4}] at (835,41) {Stage 3};
-\node[lbl, anchor=center, align=center, font=\fs{20}{23.4}] at (1048,41) {Stage 4};
-\node[lbl, anchor=center, align=center, font=\fs{20}{23.4}] at (1297,41) {Stage 5};
-\node[lbl, anchor=center, align=center, font=\fs{20}{23.4}] at (1483,41) {Stage 6};
-\node[lbl, anchor=center, align=center, font=\fs{20}{23.4}] at (1621,41) {Stage 7};
-\node[lbl, anchor=east, align=right, font=\fs{12}{14.04}] at (66,474) {iValid};
-\node[lbl, anchor=east, align=right, font=\fs{12}{14.04}] at (64,511) {iPixel};
-\node[lbl, anchor=east, align=right, font=\fs{12}{14.04}] at (82,585) {iImageWidth};
-\node[lbl, anchor=east, align=right, font=\fs{12}{14.04}] at (84,626) {iImageHeight};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (176,571) {Rx};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (321,630) {Neighbor pixels\\a, b, c, d};
-\node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (211,631) {FIFO};
-\node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (835,1040) {RAM};
-\node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (1933,525) {FIFO};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (618,837) {A.15\\A.16};
-\node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (971,247) {S5 or S4\\Alt. C[Q]};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (971,330) {S5 C[Q] + 1};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1257,237) {A[Q]\\N[Q]};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1450,234) {B[Q]\\N[Q]};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1257,405) {A[Q]\\B[Q]\\N[Q]};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1309,394) {C[Q]};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1281,654) {A[Q]\\N[Q]};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1436,656) {N[Q]\\Nn[Q]};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1283,865) {A[Q]\\N[Q]\\Nn[Q]};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (656,939) {S5 Mode};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (996,1035) {Q(4)=Q(5)};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1040,428) {Q(4)=Q(5)};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1146,400) {Dec,\\Inc};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1340,798) {A\prm{}, N\prm{}, Nn\prm{}};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1092,963) {A, B, C, N, Nn};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1623,539) {Run raw bits};
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (2175,490) {AXI Stream};
-\node[lbl, anchor=north east, align=right, font=\fs{12}{14.04}] at (2096,574) {iStart,\\width,\\height};
-\path[shp, line width=2bp*\lw, fill=none, draw=black] (493,541) rectangle (1537,732); % role=run
-\node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (1027,543) {Run interruption sample encoding};
-\path[shp, line width=2bp*\lw, fill=none, draw=black] (1220,100) rectangle (1486,285); % role=regular
-\node[lbl, anchor=north west, align=left, font=\fs{12}{14.04}] at (1224,102) {Prediction error encoding};
-\draw[ctxwire, draw=black, line width=1bp*\lw, -{wire tip}] (971,170) -- (971,157);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (1057,141) -- (1144,141);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (1158,196) -- (1158,180);
-\draw[wire, draw=black, line width=1bp*\lw, -{wire tip}] (1131,293) -- (1137,293) -- (1137,167) -- (1144,167);
-\path[line width=1bp, draw=black] (1714,745) rectangle (1944,937);
-\path[reg, line width=1bp, rounded corners=2.9bp] (1730,773) ++(14,-13) rectangle ++(9.6,26);
-\node[lbl, anchor=west, font=\fs{12}{14.04}] at (1780,773) {Register};
-\draw[wire, line width=1bp, -{wire tip}] (1730,807) -- (1764,807);
-\node[lbl, anchor=west, font=\fs{12}{14.04}] at (1780,807) {Signal};
-\busnet{}{{(1730,841) -- (1764,841)}}
-\node[lbl, anchor=west, font=\fs{12}{14.04}] at (1780,841) {Signal bus};
-\draw[ctxwire, line width=1bp, -{wire tip}] (1730,875) -- (1764,875);
-\node[lbl, anchor=west, font=\fs{12}{14.04}] at (1780,875) {Context variable};
-\ctxbusnet{}{{(1730,909) -- (1764,909)}}
-\node[lbl, anchor=west, font=\fs{12}{14.04}] at (1780,909) {Context variable bus};
-\draw[wire, line width=1bp] (125,513) -- (262,513) -- (262,560) -- (440,560) -- (440,602);
-\busnet{(244,604) -- (456,604)}{{(274,604) -- (274,487) -- (312,487)}}
-\busnet{}{{(351,476) -- (359,476) -- (359,454) -- (369,454)},{(359,476) -- (359,499) -- (369,499)},{(408,499) -- (456,499)}}
-\busnet{(466,604) -- (485,604) (485,604) -- (485,875) -- (532,875)}{{(485,604) -- (517,604)},{(532,875) -- (618,875) -- (618,859)},{(532,875) -- (532,828)}}
-\busnet{}{{(466,499) -- (476,499) -- (476,187) -- (523,187)},{(562,187) -- (604,187)}}
-\draw[wire, line width=1bp, -{wire tip}] (562,200) -- (572,200) -- (572,228) -- (755,228) -- (755,187) -- (770,187);
-\node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (620,226) {Sign};
-\draw[wire, line width=1bp, -{wire tip}] (780,187) -- (800,187) -- (800,174);
-\draw[wire, line width=1bp, -{wire tip}] (800,187) -- (800,200);
-\fill (800,187) circle[radius=2.6bp];
-\draw[wire, line width=1bp, -{wire tip}] (643,187) -- (662,187);
-\node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (653,185) {Q};
-\draw[wire, line width=1bp, -{wire tip}] (556,603) -- (579,603);
-\draw[wire, line width=1bp, -{wire tip}] (536,622) -- (536,660);
-\draw[wire, line width=1bp, -{wire tip}] (556,679) -- (586,679);
-\node[lbl, anchor=west, align=center, font=\fs{12}{14.04}] at (588,679) {Q};
-\busnet{}{{(552,809) -- (584,809)}}
-\busnet{}{{(604,778) -- (604,622)}}
-\node[lbl, anchor=west, align=center, font=\fs{12}{14.04}] at (608,700) {RIix, Ra, Rb};
-\draw[wire, line width=1bp, -{wire tip}] (618,596) -- (770,596);
-\draw[wire, line width=1bp, -{wire tip}] (780,596) -- (794,596);
-\node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (704,590) {Errval};
-\draw[wire, line width=1bp, -{wire tip}] (652,800) -- (714,800) -- (714,615) -- (770,615);
-\draw[wire, line width=1bp, -{wire tip}] (780,615) -- (794,615);
-\node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (740,613) {Ra $>$ Rb};
-\draw[wire, line width=1bp, -{wire tip}] (813,640) -- (813,622);
-\node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (813,642) {RItype};
-\busnet{}{{(708,181) -- (708,163)}}
-\node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (708,183) {Ra, Rb, Rc};
-\draw[wire, line width=1bp, -{wire tip}] (728,144) -- (770,144);
-\draw[wire, line width=1bp, -{wire tip}] (780,144) -- (787,144);
-\node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (763,140) {Px};
-\draw[wire, line width=1bp, -{wire tip}] (808,263) -- (808,250);
-\node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (808,265) {Ix};
-\busnet{(900,149) -- (912,149) (900,225) -- (912,225) (912,141) -- (912,369)}{{(829,149) -- (890,149)},{(829,225) -- (890,225)},{(912,141) -- (942,141)},{(912,217) -- (942,217)},{(912,293) -- (942,293)},{(912,369) -- (942,369)}}
-\node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (860,146) {Lo, Hi};
-\node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (860,222) {AtLo,\\AtHi};
-\draw[wire, line width=1bp, -{wire tip}] (1000,141) -- (1018,141);
-\draw[wire, line width=1bp, -{wire tip}] (1000,217) -- (1018,217);
-\draw[wire, line width=1bp, -{wire tip}] (1000,293) -- (1018,293);
-\draw[wire, line width=1bp, -{wire tip}] (1000,369) -- (1018,369);
-\draw[wire, line width=1bp, -{wire tip}] (1197,155) -- (1384,155);
-\draw[wire, line width=1bp, -{wire tip}] (1207,155) -- (1207,349) -- (1238,349);
-\fill (1207,155) circle[radius=2.6bp];
-\draw[wire, line width=1bp, -{wire tip}] (1394,155) -- (1418,155) -- (1418,175) -- (1431,175);
-\node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (1252,152) {Errval};
-\draw[wire, line width=1bp, -{wire tip}] (1277,349) -- (1290,349);
-\draw[wire, line width=1bp, -{wire tip}] (1277,195) -- (1384,195);
-\draw[wire, line width=1bp, -{wire tip}] (1394,195) -- (1431,195);
-\node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (1342,193) {k};
-\draw[wire, line width=1bp, -{wire tip}] (1301,600) -- (1384,600);
-\draw[wire, line width=1bp, -{wire tip}] (1394,600) -- (1417,600);
-\node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (1342,598) {k};
-\draw[wire, line width=1bp, -{wire tip}] (1436,566) -- (1436,584);
-\draw[wire, line width=1bp, -{wire tip}] (1456,603) -- (1465,603);
-\draw[wire, line width=1bp, -{wire tip}] (1484,640) -- (1484,622);
-\node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (1484,642) {RItype};
-\path[shp, line width=1bp, fill=white, draw=black] (1542,467) -- (1556,472) -- (1556,502) -- (1542,507) -- cycle;
-\draw[wire, line width=1bp, -{wire tip}] (1470,185) -- (1528,185) -- (1528,477) -- (1542,477);
-\draw[wire, line width=1bp, -{wire tip}] (1504,596) -- (1532,596) -- (1532,497) -- (1542,497);
-\draw[wire, line width=1bp, -{wire tip}] (1556,487) -- (1565,487);
-\draw[wire, line width=1bp, -{wire tip}] (1549,522) -- (1549,505);
-\node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (1549,524) {Mode};
-\busnet{}{{(1576,487) -- (1597,487)}}
-\draw[wire, line width=1bp, -{wire tip}] (835,932) -- (835,950);
-\node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (835,930) {Q};
-\busnet{}{{(1645,487) -- (1667,487)},{(1575,526) -- (1666,526)},{(1677,503) -- (1710,503)},{(1767,503) -- (1790,503)},{(1885,503) -- (1909,503)},{(1966,503) -- (1986,503)},{(2053,503) -- (2077,503)},{(2134,502) -- (2166,502)}}
-\busnet{}{{(634,1133) -- (2100,1133) -- (2100,521)},{(2145,502) -- (2145,1150) -- (634,1150)}}
-\node[lbl, anchor=east, align=center, font=\fs{12}{14.04}] at (533,641) {RItype};
-\node[lbl, anchor=east, align=center, font=\fs{12}{14.04}] at (1525,330) {MErrval};
-\node[lbl, anchor=east, align=center, font=\fs{12}{14.04}] at (1529,520) {EMErrval};
-\node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (1100,139) {Errval};
-\ctxbusnet{(1302,808) -- (1355,808) -- (1355,1074) -- (632,1074) -- (632,1014)}{{(632,1014) -- (642,1014)},{(957,1074) -- (957,995) -- (982,995)}}
-\draw[wire, line width=1bp, -{wire tip}] (1329,362) -- (1340,362) -- (1340,486) -- (1127,486) -- (1127,379);
-\ctxbusnet{(1329,343) -- (1374,343) -- (1374,1094) -- (622,1094) -- (622,982)}{{(622,982) -- (642,982)},{(942,1094) -- (942,976) -- (982,976)}}
-\ctxbusnet{}{{(671,998) -- (770,998)},{(900,957) -- (982,957)},{(1010,976) -- (1183,976)}}
-\ctxbusnet{}{{(1257,220) -- (1257,207)},{(1450,217) -- (1450,205)},{(1257,383) -- (1257,369)},{(1282,636) -- (1282,623)},{(1436,639) -- (1436,623)},{(1282,842) -- (1282,828)}}
-\path[shp, line width=1bp*\lw, fill=white, draw=black] (990,650) rectangle (1029,688);
-\node[lbl, anchor=center, align=center, font=\fs{12}{14.04}] at (1010,669) {A.23\,$\Delta$};
-\draw[wire, line width=1bp, -{wire tip}] (910,603) -- (910,669) -- (990,669);
-\fill (910,603) circle[radius=2.6bp];
-\node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (1048,601) {Errval};
-\draw[wire, line width=1bp, -{wire tip}] (1010,706) -- (1010,688);
-\node[lbl, anchor=north, align=center, font=\fs{12}{14.04}] at (1010,708) {RItype};
-\draw[wire, line width=1bp, -{wire tip}] (1029,669) -- (1187,669);
-\node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (1108,667) {$\Delta$A};
-\draw[wire, line width=1bp, -{wire tip}] (1196,669) -- (1210,669) -- (1210,816) -- (1263,816);
-\draw[wire, line width=1bp, -{wire tip}] (1196,603) -- (1230,603) -- (1230,800) -- (1263,800);
-\draw[wire, line width=1bp, -{wire tip}] (1230,603) -- (1230,566) -- (1384,566);
-\fill (1230,603) circle[radius=2.6bp];
-\node[lbl, anchor=south, align=center, font=\fs{12}{14.04}] at (1300,564) {Errval};
-\draw[wire, line width=1bp, -{wire tip}] (1393,566) -- (1484,566) -- (1484,584);
-\fill (1436,566) circle[radius=2.6bp];
+% Frames
+\path[frame] (58,88) rectangle (128,166);
+\path[frame] (143,116) rectangle (230,166); % role=regular
+\path (143,31) rectangle (449,112); % role=regular
+\path (246,112) rectangle (449,192); % role=regular
+\path[frame] (143,31) -- (449,31) -- (449,192) -- (246,192) -- (246,112) -- (143,112) -- cycle;
+\path[frame] (472,31) rectangle (592,113); % role=regular
+\path[frame] (472,119) rectangle (524,192); % role=regular
+\path[frame] (143,212) rectangle (607,290); % role=run
+\path[frame] (143,296) rectangle (232,350); % role=run
+\path[frame] (472,296) rectangle (524,366); % role=run
+\path[frame] (707,231) rectangle (765,346);
+\path[frame] (90,426) rectangle (210,456);
+% Headers and titles
+\foreach \x/\t in {20/Input, 93/Stage 1, 189/Stage 2, 275/Stage 3, 383/Stage 4, 500/Stage 5, 594/Stage 6, 669.5/Stage 7, 736/Output} {\node[hdr] at (\x,6) {\t};}
+\node[modelbl] at (143,28) {Regular Mode};
+\node[modelbl] at (143,209) {Run Mode};
+\txt{north}{93}{90.5}{Gradient\\computation and\\quantization}
+\txt{north east}{227}{118.5}{Context index Q}
+\txt{north}{275}{33.5}{Prediction}
+\node[lbl, align=left, anchor=north west] at (475,33.5) {Prediction error\\encoding};
+\txt{north}{498}{121.5}{Update\\variables}
+\txt{north}{386}{214.5}{Run interruption sample encoding}
+\txt{north west}{146}{298.5}{Run scanning}
+\txt{north}{498}{298.5}{Update\\variables}
+\txt{north west}{710}{233.5}{Byte\\stuffer}
+\txt{center}{150}{441}{Flow control}
+% Labels
+\txt{east}{40}{185}{iPixel}
+\txt{east}{40}{226}{iImageWidth}
+\txt{east}{40}{235}{iImageHeight}
+\txt{east}{40}{244}{iValid}
+\txt{east}{40}{449}{oReady}
+\txt{south}{88}{198.5}{Rx}
+\txt{south}{107}{183}{Ix}
+\txt{north}{97}{251}{FIFO}
+\txt{north}{98}{262}{Neighbor pixels\\a, b, c, d}
+\txt{south}{117.5}{124}{Mode}
+\txt{south}{117.5}{145.5}{Q1..3}
+\txt{east}{131}{410}{Stages CE}
+\txt{west}{220}{149}{Q}
+\txt{north}{215}{102}{Sign}
+\txt{north}{200}{73.5}{Ra\\Rb\\Rc}
+\txt{south}{222.5}{56}{Px}
+\txt{south}{296}{54}{Lo, Hi}
+\txt{south}{296}{97}{AtLo,\\AtHi}
+\txt{north}{267}{122}{Ix}
+\txt{north}{349.5}{62.5}{S4 BRAM C[Q]}
+\txt{north}{346}{96.5}{S5 or S4\\Alt. C[Q]}
+\txt{north}{346}{138.5}{S5 C[Q] + 1}
+\txt{north}{346}{172.5}{S5 C[Q] - 1}
+\txt{south}{408}{45}{Errval}
+\txt{north}{436}{84.5}{Use\\BRAM}
+\txt{south}{288.5}{184}{Q(3)=Q(4)}
+\txt{west}{419}{178}{Dec,\\Inc}
+\txt{south}{494}{58}{Errval}
+\txt{south}{518}{78}{k}
+\txt{north}{485}{95}{A[Q]\\N[Q]}
+\txt{north}{571}{95.5}{B[Q]\\N[Q]}
+\txt{north}{485.5}{165}{A[Q]\\B[Q]\\N[Q]}
+\txt{north}{508}{165}{C[Q]}
+\txt{east}{610}{150}{MErrval}
+\txt{south east}{609}{208}{EMErrval}
+\txt{north}{625}{225}{Mode}
+\txt{west}{161}{252}{RItype}
+\txt{west}{179}{269}{Q}
+\txt{west}{199}{259}{RIix\\Ra\\Rb}
+\node[lbl, rotate=90, anchor=south] at (229,268) {Ra${}>{}$Rb};
+\txt{south}{221}{229}{Errval}
+\txt{north}{267}{252}{RItype}
+\txt{south}{385}{234}{Errval}
+\txt{north}{380}{278}{RItype}
+\txt{south}{425}{260}{$\Delta$A}
+\txt{south}{500}{220}{Errval}
+\txt{south}{526}{238}{k}
+\txt{north}{497}{255}{A[Q]\\N[Q]}
+\txt{north}{566}{255}{N[Q]\\Nn[Q]}
+\txt{north}{592}{256}{RItype}
+\txt{north}{497}{339}{A[Q]\\N[Q]\\Nn[Q]}
+\txt{north}{205.5}{392}{S5\\Mode}
+\txt{north}{274.5}{392}{Q}
+\txt{north}{351}{392}{Q(4)=\\Q(5)}
+\txt{west}{367.5}{389}{S5\\Mode}
+\txt{south}{410}{366}{A, B, C, N, Nn}
+\txt{south}{669.5}{225.5}{Run raw bits}
+\txt{east}{732.5}{460}{AXI Stream}
+\txt{west}{744.5}{460}{iReady}
+% Registers
+\rg{50}{176}{55}{252}
+\rg{132}{18}{137}{394}
+\foreach \x in {236, 308} {\rg{\x}{18}{\x+5}{345} \rg{\x}{355}{\x+5}{383}}
+\foreach \x in {452, 542, 640, 694} {\rg{\x}{18}{\x+5}{394}}
+\rg{108}{221}{113}{249}
+% Input stage and stage 1
+\draw[w] (41.5,185) -- (50,185);
+\foreach \y in {226, 235} {\draw[w] (41.5,\y) -- (50,\y); \draw[w] (55,\y) -- (86,\y);}
+\draw[w] (41.5,244) -- (50,244);
+\draw[w] (55,244) -- (86,244);
+\draw[w] (60,244) -- (60,433) -- (90,433);
+\draw[w] (90,449) -- (42,449);
+\dotat{60}{244} \dotat{71}{185}
+\draw[line width=0.6bp] (55,185) -- (119,185) -- (119,235);
+\draw[w] (71,185) -- (71,193);
+\draw[w] (81,201) -- (97,201) -- (97,221);
+\busnet{(113,235) -- (132,235)}{{(125,235) -- (125,175) -- (69,175) -- (69,146)}}
+\busnet{}{{(77,138) -- (83,138) -- (83,127) -- (91,127)},{(83,138) -- (83,149) -- (91,149)},{(107,149) -- (132,149)}}
+\draw[w] (107,127) -- (132,127);
+\blk{71}{201}{20}{14}{A.8.1}
+\blk{97}{235}{22}{28}{Line\\buffer}
+\blk{69}{138}{16}{16}{A.1}
+\blk{99}{127}{16}{16}{A.3}
+\blk{99}{149}{16}{16}{A.4}
+\draw[w] (134.5,426) -- (134.5,394);
+% Stage 2, regular
+\busnet{}{{(137,149) -- (153.5,149)},{(175.5,149) -- (189,149)},{(200,73) -- (200,66)}}
+\draw[w] (164.5,141) -- (164.5,100.5) -- (236,100.5);
+\draw[w] (211,149) -- (219,149);
+\draw[w] (209,58) -- (236,58);
+\blk{164.5}{149}{22}{16}{A.4.1}
+\blk{200}{149}{22}{16}{A.4.2}
+\blk{200}{58}{18}{16}{A.5}
+% Stage 3, regular
+\draw[w] (241,58) -- (251,58);
+\draw[w] (241,100.5) -- (251,100.5);
+\draw[w] (245,100.5) -- (245,79) -- (267,79) -- (267,71);
+\dotat{245}{100.5}
+\draw[w] (267,121) -- (267,114);
+\draw[w] (267,163) -- (267,186) -- (308,186);
+\blk{267}{57.5}{32}{26}{A.6 clip\\bounds}
+\blk{267}{100.5}{32}{26}{A.6 clip\\errors}
+\blk{267}{154}{28}{18}{Q\\match}
+\busnet{(313,57.5) -- (319,57.5) (313,100.5) -- (319,100.5) (319,47) -- (319,157)}{{(283,57.5) -- (308,57.5)},{(283,100.5) -- (308,100.5)},{(317.5,47) -- (327,47)},{(319,81) -- (327,81)},{(319,123) -- (327,123)},{(317.5,157) -- (327,157)}}
+% Stage 4, regular
+\foreach \y/\n in {47/D, 81/C, 123/P, 157/M} {
+  \draw[c] (346,\y+15) -- (346,\y+9.5);
+  \draw[w] (365,\y) -- (373,\y);
+  \blk{346}{\y}{38}{19}{A.6 + A.7\\\n}
+  \blk{381}{\y}{16}{16}{A.9}
+}
+\draw[w] (389,47) -- (427,47);
+\draw[w] (389,81) -- (396,81) -- (396,108) -- (402,108);
+\draw[w] (389,123) -- (402,123);
+\draw[w] (389,157) -- (396,157) -- (396,135) -- (402,135);
+\draw[w] (419,122) -- (421.8,122) -- (421.8,68) -- (427,68);
+\draw[w] (435.5,84) -- (435.5,76);
+\draw[w] (444,60) -- (452,60);
+\draw[w] (313,186) -- (406,186) -- (406,167);
+\draw[w] (410.5,155) -- (410.5,143);
+\path[blk] (427,41) -- (444,47) -- (444,73) -- (427,79) -- cycle; \node[blktext] at (435.5,60) {Mux};
+\path[blk] (402,99) -- (419,104) -- (419,140) -- (402,145) -- cycle; \node[blktext] at (410.5,122) {Mux};
+\path[blk] (400.5,167) -- (400.5,163) arc[start angle=180, end angle=0, x radius=10, y radius=-8] -- (420.5,167) -- cycle;
+% Stage 5, regular
+\draw[w] (457,60) -- (542,60);
+\draw[w] (463,60) -- (463,149) -- (477,149);
+\dotat{463}{60}
+\draw[w] (494,80) -- (542,80);
+\draw[w] (494,149) -- (500,149);
+\draw[w] (516,153) -- (520,153) -- (520,199) -- (415,199) -- (415,167);
+\draw[c] (508,164) -- (508,157);
+\ctxbusnet{}{{(485,94) -- (485,88)},{(485.5,164) -- (485.5,157)},{(571,95.5) -- (571,88)}}
+\blk{485}{80}{18}{16}{A.10}
+\blk{485.5}{149}{17}{16}{A.12}
+\blk{508}{149}{16}{16}{A.13}
+% Stage 6
+\draw[w] (547,60) -- (562,60);
+\draw[w] (547,80) -- (562,80);
+\draw[w] (580,72) -- (612,72) -- (612,196) -- (620,196);
+\draw[w] (601,236) -- (612,236) -- (612,208) -- (620,208);
+\draw[w] (625,223.5) -- (625,213);
+\draw[w] (630,202) -- (640,202);
+\blk{571}{72}{18}{32}{A.11}
+\path[blk] (620,189) -- (630,192.5) -- (630,211.5) -- (620,215) -- cycle;
+% Run mode, stage 2
+\busnet{(140,235) -- (140,344) -- (201,344)}{{(137,235) -- (147,235)},{(158,344) -- (158,330)},{(201,344) -- (201,336)},{(167,322) -- (178,322)},{(195,306) -- (195,243)}}
+\draw[w] (169,235) -- (186,235);
+\draw[w] (158,243) -- (158,261);
+\draw[w] (170,269) -- (178,269);
+\draw[w] (204,231) -- (236,231);
+\draw[w] (224,318) -- (229,318) -- (229,241) -- (236,241);
+\blk{158}{235}{22}{16}{A.17}
+\blk{195}{235}{18}{16}{A.18}
+\blk{158}{269}{24}{16}{A.20.1}
+\blk{158}{322}{18}{16}{A.14}
+\path[blk] (178,306) rectangle (224,336);
+\node[blktext] at (199,321) {Encode\\run FSM\\A.15, A.16};
+\rg{220}{326}{224}{336}
+% Run mode, stages 3 and 4
+\draw[w] (241,231) -- (258,231);
+\draw[w] (241,241) -- (258,241);
+\draw[w] (267,251) -- (267,244);
+\draw[w] (276,236) -- (308,236);
+\draw[w] (313,236) -- (452,236);
+\draw[w] (319,236) -- (319,262) -- (367,262);
+\dotat{319}{236}
+\draw[w] (380,277) -- (380,270);
+\draw[w] (393,262) -- (452,262);
+\blk{267}{236}{18}{16}{A.19}
+\blk{380}{262}{26}{16}{A.23\,$\Delta$}
+% Run mode, stages 5 and 6
+\draw[w] (457,236) -- (467,236) -- (467,320) -- (488,320);
+\draw[w] (467,236) -- (467,222) -- (542,222);
+\dotat{467}{236}
+\draw[w] (457,262) -- (461.5,262) -- (461.5,328) -- (488,328);
+\draw[w] (510,240) -- (542,240);
+\draw[w] (547,222) -- (592,222) -- (592,228);
+\draw[w] (566,222) -- (566,228);
+\dotat{566}{222}
+\draw[w] (547,240) -- (557,240);
+\draw[w] (575,236) -- (583,236);
+\draw[w] (592,255) -- (592,244);
+\ctxbusnet{}{{(497,254.5) -- (497,248)},{(566,254.5) -- (566,244)},{(497,338.5) -- (497,332)}}
+\blk{497}{240}{26}{16}{A.20.2}
+\blk{566}{236}{18}{16}{A.21}
+\blk{592}{236}{18}{16}{A.22}
+% Context memory and write-back
+\ctxbusnet{(506,324) -- (529.5,324) -- (529.5,411) -- (190,411) -- (190,375)}{{(188.5,375) -- (197,375)},{(338,411) -- (338,378) -- (345,378)}}
+\ctxbusnet{(516,145) -- (536,145) -- (536,421) -- (183,421) -- (183,363)}{{(181.5,363) -- (197,363)},{(331,421) -- (331,369) -- (345,369)}}
+\ctxbusnet{}{{(214,369) -- (236,369)},{(313,360) -- (345,360)},{(362,369) -- (452,369)}}
+\draw[w] (205.5,391) -- (205.5,381.5);
+\draw[w] (274.5,391) -- (274.5,383);
+\draw[w] (350,391) -- (350,383.5);
+\draw[w] (366,389) -- (358,389) -- (358,381.2);
+\path[blk] (197,354) -- (214,359) -- (214,379) -- (197,384) -- cycle; \node[blktext] at (205.5,369) {Mux};
+\path[blk] (345,353) -- (362,358) -- (362,380) -- (345,385) -- cycle; \node[blktext] at (353.5,369) {Mux};
+\path[blk] (241,355) rectangle (308,383); \node[blktext] at (274.5,369) {Context memory\\(RAM)\\A, B, C, N, Nn};
+\blk{497}{324}{18}{16}{A.23}
+% Stage 7
+\busnet{}{{(645,202) -- (654.5,202)},{(684.5,202) -- (694,202)},{(645,228) -- (694,228)}}
+\blk{669.5}{202}{30}{20}{Golomb\\encoder}
+% Output stages
+\busnet{}{{(699,202) -- (719,202)},{(736,215.5) -- (736,255)},{(736,276) -- (736,288)},{(736,305) -- (736,317)},{(736,338) -- (736,368)},{(736,392) -- (736,465)},{(736,451) -- (210,451)},{(210,441) -- (710,441) -- (710,378) -- (719,378)}}
+\dotat{736}{451}
+\draw[w] (707,327.5) -- (703,327.5) -- (703,431) -- (210,431);
+\draw[w] (742.5,465) -- (742.5,392);
+\blk{736}{202}{34}{19}{Bit\\packer}
+\rg{719}{211.5}{753}{215.5}
+\rg{714}{255}{758}{259}
+\blk{736}{265.5}{44}{13}{Accumulator}
+\rg{714}{272}{758}{276}
+\blk{736}{294.5}{44}{13}{Buffer FIFO}
+\rg{714}{301}{758}{305}
+\rg{714}{317}{758}{321}
+\blk{736}{327.5}{44}{13}{Stuffer}
+\rg{714}{334}{758}{338}
+\blk{736}{378}{34}{20}{JLS\\Framer}
+\rg{719}{388}{753}{392}
+\node[onwire] at (430,411) {A\prm{}, N\prm{}, Nn\prm{}};
+\node[onwire] at (430,421) {A\prm{}, B\prm{}, C\prm{}, N\prm{}};
+\node[onwire] at (590,431) {oAlmostFull};
+\node[onwire] at (590,441) {iStart, width, height};
+\node[onwire] at (590,451) {oValid, iReady, oLast};
+% Legend
+\path[blk] (148,470) rectangle (568,492);
+\node[lbl, anchor=east, font=\fs{8}{9}\scshape] at (143,481) {Legend};
+\rg{157}{475}{162}{487}
+\draw[w] (222,481) -- (240,481);
+\busnet{}{{(290,481) -- (308,481)}}
+\draw[c] (369,481) -- (387,481);
+\ctxbusnet{}{{(465,481) -- (483,481)}}
+\foreach \x/\t in {167/Register, 245/Signal, 313/Signal bus, 392/Context variable, 488/Context variable bus} {\node[lbl, anchor=west] at (\x,481) {\t};}
 \end{tikzpicture}
 \end{document}

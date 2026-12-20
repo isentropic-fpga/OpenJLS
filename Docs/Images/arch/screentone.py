@@ -6,21 +6,17 @@
 # commercial license. See LICENSE and README for details.
 #
 
-"""Derive the screentone architecture figure from the plain one.
+"""Derive the shaded architecture figure from the plain one.
 
-Boxes tagged "% role=regular" get a dot screen and "% role=run" a line screen, matched at about
-6-7 % ink so neither mode reads heavier; labels are knocked out of the screen, as paste-up did.
+Boxes tagged "% role=regular" get a light grey fill and "% role=run" a darker one. Hatching is left to
+the registers. Labels get a white background.
 
 Usage: screentone.py openjls_arch.tex openjls_arch_screentone.tex
 """
 import re
 import sys
 
-SCREEN = {
-    'regular': 'pattern={Dots[distance=3bp, radius=0.4bp]}',
-    # opposite angle to the register hatching, half its weight
-    'run': 'pattern={Lines[angle=-45, distance=3.4bp, line width=0.25bp]}',
-}
+FILL = {'regular': 'black!5', 'run': 'black!17'}
 KNOCKOUT = r'\tikzset{lbl/.append style={fill=white, inner sep=0.8bp}}' + '\n'
 NUM = r'(-?[\d.]+)'
 
@@ -33,7 +29,7 @@ def main(src, dst):
     for l in lines:
         out.append(l)
         if l.startswith(r'\begin{tikzpicture}'):
-            out += [rf'\path[{SCREEN[r]}, pattern color=black] ({x0},{y0}) rectangle ({x1},{y1});'
+            out += [rf'\path[fill={FILL[r]}] ({x0},{y0}) rectangle ({x1},{y1});'
                     for x0, y0, x1, y1, r in boxes]
     res = '\n'.join(out).replace(r'\begin{document}', KNOCKOUT + r'\begin{document}', 1)
     open(dst, 'w').write(res)
