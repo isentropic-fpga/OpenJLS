@@ -241,7 +241,7 @@ OpenJLS is verified in [NVC](https://www.nickg.me.uk/nvc/) at RTL and gate level
 <sup>6</sup> 8-bit images up to 0.05 MP, byte-exact vs CharLS.<br>
 <sup>7</sup> Proof that the Vivado synthesis netlist matches the RTL cycle by cycle, at <code>BITNESS</code> 8 and 4096×4096; RAM contents and implementation steps after synthesis are not covered.<br>
 <sup>8</sup> Single-line RTL changes: 2140 caught by the suites, 211 shown not to change an output.<br>
-<sup>9</sup> Byte-exact vs CharLS on PYNQ-Z2 silicon at 100 MHz: 5659 from reset, 6000 same-size images streamed with no reset between them.
+<sup>9</sup> Byte-exact vs CharLS on an XCKU3P PCIe card at 325 MHz: 5659 from reset, 6000 same-size images streamed with no reset between them.
 </sub>
 
 - **OSVVM** — 32 module testbenches against independent T.87 reference models, a top-level control-plane stress test, and AXI wrapper tests, all with requirements tracking.
@@ -252,7 +252,7 @@ OpenJLS is verified in [NVC](https://www.nickg.me.uk/nvc/) at RTL and gate level
 - **Post-synthesis** — stress test and a golden subset re-run on the gate-level netlist.
 - **Netlist equivalence** — [EQY](https://github.com/YosysHQ/eqy) proof over every input sequence that the synthesis netlist computes the same outputs as the RTL. Scope and limits: [`Verification/Equivalence`](Verification/Equivalence/README.md).
 - **Mutation** — each mutant changes one line of the RTL; the other suites must catch it, or the change must be shown not to affect an output. Method: [`Verification/Mutation`](Verification/Mutation/README.md).
-- **Hardware-in-the-loop** — full corpus and the no-reset streams encoded on a PYNQ-Z2 at depths 8–16, zero mismatches; reproducible via the [EncodeOverEthernet demo](https://github.com/isentropic-fpga/OpenJLS-Demos).
+- **Hardware-in-the-loop** — full corpus and the no-reset streams encoded on an XCKU3P PCIe card at depths 8–16, zero mismatches; reproducible via the [EncodeOverPCIe demo](https://github.com/isentropic-fpga/OpenJLS-Demos/tree/main/EncodeOverPCIe).
 
 **Golden-model dataset** — 5659 images: 5575 from 4×1 up to 0.5 MP, run in simulation and on hardware, plus 84 full-size originals run on hardware only:
 
@@ -287,6 +287,8 @@ The public datasets are natural only at 8 and 16 bits. The natural-derived image
 End-to-end example projects live in a companion repository, [**OpenJLS-Demos**](https://github.com/isentropic-fpga/OpenJLS-Demos), each pinning the core as a submodule at its verified commit.
 
 - **[EncodeOverEthernet](https://github.com/isentropic-fpga/OpenJLS-Demos/tree/main/EncodeOverEthernet)** — streams raw images to a PYNQ-Z2 over Ethernet, encodes them 100% in the FPGA, and streams the `.jls` files back.
+- **[EncodeOverPCIe](https://github.com/isentropic-fpga/OpenJLS-Demos/tree/main/EncodeOverPCIe)** — streams raw images from a host PC to an XCKU3P PCIe card and reads the `.jls` files back.
+
 ---
 
 ## Licensing

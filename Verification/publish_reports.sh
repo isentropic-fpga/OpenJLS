@@ -273,9 +273,9 @@ if [ -f "$DEST/hil/results.csv" ]; then
   fi
   hil_depths=$(awk -F, 'NR>1{if(min==""||$1+0<min)min=$1;if($1+0>max)max=$1} END{print min"&ndash;"max}' "$DEST/hil/results.csv")
   hil_date=$(date -r "$DEST/hil/results.csv" '+%Y-%m-%d')
-  emit_row "Hardware-in-the-loop" "The whole corpus, including the full-size originals too large to simulate, and the no-reset streams, encoded on a PYNQ-Z2 FPGA at depths $hil_depths (one bitstream per depth) by the OpenJLS-Demos EncodeOverEthernet sweep." "$hil_status" "$hil_pct" \
-    "$hil_pass of $hil_total images byte-exact vs CharLS on PYNQ-Z2 silicon" \
-    "https://github.com/isentropic-fpga/OpenJLS-Demos/blob/main/EncodeOverEthernet/Verification/out/report.md" "$hil_date"
+  emit_row "Hardware-in-the-loop" "The whole corpus, including the full-size originals too large to simulate, and the no-reset streams, encoded on an XCKU3P PCIe card at depths $hil_depths (one bitstream per depth) by the OpenJLS-Demos EncodeOverPCIe sweep." "$hil_status" "$hil_pct" \
+    "$hil_pass of $hil_total images byte-exact vs CharLS on an XCKU3P PCIe card at 325 MHz" \
+    "https://github.com/isentropic-fpga/OpenJLS-Demos/blob/main/EncodeOverPCIe/Verification/out/report.md" "$hil_date"
 fi
 
 # --- landing page ----------------------------------------------------------
